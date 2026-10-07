@@ -24,11 +24,12 @@ PREFIX_RULES = {
     "注意": "ご", "観光": "ご", "参加": "ご", "卒業": "ご", "予約": "ご",
     "発表": "ご", "就職": "ご", "離婚": "ご", "注文": "ご", "交換": "ご",
     "返品": "ご", "生活": "ご", "連絡": "ご", "賛成": "ご", "反対": "ご",
-    "失敗": "ご", "徹夜": "ご", "翻訳": "ご",
+    "失敗": "ご", "徹夜": "ご", "翻訳": "ご", "我慢": "ご", "同情": "ご",
+    "優勝": "ご", "チェック": "ご",
     # conventional お
     "料理": "お", "散歩": "お", "読書": "お", "気に": "お", "化粧": "お",
     # no prefix (never ご/お + noun)
-    "失礼": "", "プロポーズ": "", "びっくり": "",
+    "失礼": "", "プロポーズ": "", "びっくり": "", "がっかり": "", "カンニング": "",
 }
 # nouns whose ご/お is part of the noun itself (not an honorific prefix)
 INHERENT = {"ご馳走": "ご", "お祈り": "お"}
@@ -97,8 +98,10 @@ def main():
                 elif stem_k in INHERENT:
                     expect_alt = [f"{stem_k}になる", f"{stem_kana}になる", f"{stem_k}になります"]
                 elif prefix:
-                    expect_alt = [f"{noun}なさる", f"{noun_kana}なさる", f"{noun}なさいます",
-                                  f"{stem_k}になる", f"{stem_kana}になる", f"{stem_k}になります"]
+                    expect_alt = list(dict.fromkeys([f"{noun}なさる", f"{noun_kana}なさる",
+                                                    f"{noun}なさいます",
+                                                    f"{stem_k}になる", f"{stem_kana}になる",
+                                                    f"{stem_k}になります"]))
                 else:
                     expect_alt = []
                 if sorted(alt) != sorted(expect_alt):
