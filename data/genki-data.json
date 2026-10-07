@@ -19293,405 +19293,983 @@
    "tips": "〜そうです (appearance): い-adj drop い→そう (おいしい→おいしそう). な-adj/noun + そう (げんきそう). Exception: いい→よさそう.",
    "grammar": [
     {
-     "pattern": "〜そうです (appearance)",
-     "meaning": "Looks/seems ~",
+     "pattern": "〜そうです (I hear)",
+     "meaning": "You can add the そうです of a report to a sentence ending in the short form.",
      "example": {
-      "jp": "おいしそうですね。",
-      "en": "It looks delicious!",
-      "kana": null,
-      "ruby": []
+      "jp": "日本語の授業は楽しいそうです。",
+      "en": "I've heard that their Japanese class is fun.",
+      "kana": "にほんごのじゅぎょうはたのしいそうです。",
+      "ruby": [
+       [
+        "日本語",
+        "にほんご"
+       ],
+       [
+        "の",
+        null
+       ],
+       [
+        "授業",
+        "じゅぎょう"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "楽",
+        "たの"
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "そ",
+        null
+       ],
+       [
+        "う",
+        null
+       ],
+       [
+        "で",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "はなす → 話(はな)すそうです。 | predicate short form + そうです",
+     "form": {
+      "base": "はなす",
+      "kanji": "話すそうです",
+      "kana": "はなすそうです"
+     },
      "extra": false
     },
     {
      "pattern": "〜って",
-     "meaning": "Casual quotation / topic marker",
+     "meaning": "In informal speech, you can add って at the end of a sentence, instead of そうです, to quote what you have heard.",
      "example": {
-      "jp": "たけしさんって、おもしろいですね。",
-      "en": "Takeshi — he's interesting, isn't he?",
-      "kana": null,
-      "ruby": []
+      "jp": "メアリーさん、今日は忙しいって。",
+      "en": "Mary says she's busy today.",
+      "kana": "メアリーさん、きょうはいそがしいって。",
+      "ruby": [
+       [
+        "メ",
+        null
+       ],
+       [
+        "ア",
+        null
+       ],
+       [
+        "リ",
+        null
+       ],
+       [
+        "ー",
+        null
+       ],
+       [
+        "さ",
+        null
+       ],
+       [
+        "ん",
+        null
+       ],
+       [
+        "、",
+        null
+       ],
+       [
+        "今日",
+        "きょう"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "忙",
+        "いそが"
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "っ",
+        null
+       ],
+       [
+        "て",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "いそがしい → 忙(いそが)しいって。 | short form + って",
+     "form": {
+      "base": "いそがしい",
+      "kanji": "忙しいって",
+      "kana": "いそがしいって"
+     },
      "extra": false
     },
     {
-     "pattern": "〜たら (conditional)",
-     "meaning": "If/when ~",
+     "pattern": "〜たら",
+     "meaning": "たら is one of the several words in Japanese that refer to conditional (if) dependence. When we say \"Aたら B\" we mean that the event, action, or situation in B is realized if and when the condition in A is met.",
      "example": {
-      "jp": "やすかったら、かいます。",
-      "en": "If it's cheap, I'll buy it.",
-      "kana": null,
-      "ruby": []
+      "jp": "日本に行ったら、着物を買います。",
+      "en": "I will buy kimono if and when I go to Japan.",
+      "kana": "にほんにいったら、きものをかいます。",
+      "ruby": [
+       [
+        "日本",
+        "にほん"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "行",
+        "い"
+       ],
+       [
+        "っ",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "ら",
+        null
+       ],
+       [
+        "、",
+        null
+       ],
+       [
+        "着物",
+        "きもの"
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "買",
+        "か"
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "いく → 行(い)ったら | short form past tense + ら",
+     "form": {
+      "base": "いく",
+      "kanji": "行ったら",
+      "kana": "いったら"
+     },
      "extra": false
     },
     {
-     "pattern": "〜なくてもいい",
-     "meaning": "Don't have to ~",
+     "pattern": "〜なくてもいいです",
+     "meaning": "To describe what you do not need to do, take a negative sentence in the short form, drop the final い of ない, and add くてもいいです.",
      "example": {
-      "jp": "あしたはこなくてもいいです。",
-      "en": "You don't have to come tomorrow.",
-      "kana": null,
-      "ruby": []
+      "jp": "靴を脱がなくてもいいです。",
+      "en": "You do not need to take off your shoes.",
+      "kana": "くつをぬがなくてもいいです。",
+      "ruby": [
+       [
+        "靴",
+        "くつ"
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "脱",
+        "ぬ"
+       ],
+       [
+        "が",
+        null
+       ],
+       [
+        "な",
+        null
+       ],
+       [
+        "く",
+        null
+       ],
+       [
+        "て",
+        null
+       ],
+       [
+        "も",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "で",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "ぬぐ → 脱(ぬ)がなくてもいいです。 | 〜ない (drop い) + くてもいいです",
+     "form": {
+      "base": "ぬぐ",
+      "kanji": "脱がなくてもいいです",
+      "kana": "ぬがなくてもいいです"
+     },
      "extra": false
     },
     {
-     "pattern": "〜でしょ (casual)",
-     "meaning": "Casual でしょう: tag question",
+     "pattern": "〜みたいです",
+     "meaning": "みたいです follows a noun and expresses the idea that something or somebody resembles the thing or the person described by the noun. みたいです can also follow a verb and expresses the idea that something \"appears to be the case.\"",
      "example": {
-      "jp": "いいでしょ？",
-      "en": "It's good, right?",
-      "kana": null,
-      "ruby": []
+      "jp": "私の父はカーネルおじさんみたいです。",
+      "en": "My dad looks/acts like Colonel Sanders, the KFC founder.",
+      "kana": "わたしのちちはカーネルおじさんみたいです。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "の",
+        null
+       ],
+       [
+        "父",
+        "ちち"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "カ",
+        null
+       ],
+       [
+        "ー",
+        null
+       ],
+       [
+        "ネ",
+        null
+       ],
+       [
+        "ル",
+        null
+       ],
+       [
+        "お",
+        null
+       ],
+       [
+        "じ",
+        null
+       ],
+       [
+        "さ",
+        null
+       ],
+       [
+        "ん",
+        null
+       ],
+       [
+        "み",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "で",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "ふる → 降(ふ)ったみたいです。 | noun/verb (short form) + みたいです",
+     "form": {
+      "base": "ふる",
+      "kanji": "降ったみたいです",
+      "kana": "ふったみたいです"
+     },
      "extra": false
     },
     {
-     "pattern": "〜かな",
-     "meaning": "I wonder… (self-directed question)",
+     "pattern": "〜前に / 〜てから",
+     "meaning": "You can use the present tense short form and 前に to describe the event before which something happens. To describe an event after which another thing happens, you can use the te-form of a verb + から.",
      "example": {
-      "jp": "あしたはれるかな。",
-      "en": "I wonder if it'll be sunny tomorrow.",
-      "kana": null,
-      "ruby": []
+      "jp": "ジーンズを買う前に、はいてみます。",
+      "en": "I try on jeans before I buy them.",
+      "kana": "ジーンズをかうまえに、はいてみます。",
+      "ruby": [
+       [
+        "ジ",
+        null
+       ],
+       [
+        "ー",
+        null
+       ],
+       [
+        "ン",
+        null
+       ],
+       [
+        "ズ",
+        null
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "買",
+        "か"
+       ],
+       [
+        "う",
+        null
+       ],
+       [
+        "前",
+        "まえ"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "、",
+        null
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "て",
+        null
+       ],
+       [
+        "み",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "かう → 買(か)う前(まえ)に | verb A (short, present) + 前(まえ)に verb B / verb A + てから verb B",
+     "form": {
+      "base": "かう",
+      "kanji": "買う前に",
+      "kana": "かうまえに"
+     },
      "extra": false
     },
     {
-     "pattern": "ことわる → ことわります",
-     "meaning": "Polite present/future of \"to refuse\"",
+     "pattern": "〜が混む",
+     "meaning": "混む (to get crowded) takes が for the place that is crowded: (place) が混む.",
      "example": {
-      "jp": "ことわります。",
-      "en": "to refuse (polite).",
-      "kana": null,
-      "ruby": []
+      "jp": "駅が混んでいました。",
+      "en": "The station was crowded.",
+      "kana": "えきがこんでいました。",
+      "ruby": [
+       [
+        "駅",
+        "えき"
+       ],
+       [
+        "が",
+        null
+       ],
+       [
+        "混",
+        "こ"
+       ],
+       [
+        "ん",
+        null
+       ],
+       [
+        "で",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "formation": "駅が混む → 駅(えき)が混(こ)んでいます。 | (place) が混む",
+     "form": {
+      "base": "駅が混む",
+      "kanji": "駅が混んでいます",
+      "kana": "えきがこんでいます"
+     },
+     "extra": false
     },
     {
-     "pattern": "ことわる → ことわりません",
-     "meaning": "Polite negative of \"to refuse\"",
+     "pattern": "〜が生まれる",
+     "meaning": "生まれる (to be born) takes が for the baby: (baby) が生まれる.",
      "example": {
-      "jp": "ことわりません。",
-      "en": "not to refuse (polite).",
-      "kana": null,
-      "ruby": []
+      "jp": "赤ちゃんが生まれました。",
+      "en": "A baby was born.",
+      "kana": "あかちゃんがうまれました。",
+      "ruby": [
+       [
+        "赤",
+        "あか"
+       ],
+       [
+        "ち",
+        null
+       ],
+       [
+        "ゃ",
+        null
+       ],
+       [
+        "ん",
+        null
+       ],
+       [
+        "が",
+        null
+       ],
+       [
+        "生",
+        "う"
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "れ",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "formation": "赤ちゃんが生まれる → 赤(あか)ちゃんが生(う)まれました。 | (baby) が生まれる",
+     "form": {
+      "base": "赤ちゃんが生まれる",
+      "kanji": "赤ちゃんが生まれました",
+      "kana": "あかちゃんがうまれました"
+     },
+     "extra": false
     },
     {
-     "pattern": "ことわる → ことわりました",
-     "meaning": "Polite past of \"to refuse\"",
+     "pattern": "〜に鍵をかける",
+     "meaning": "鍵をかける (to lock) takes に for what you lock: (door/room) に鍵をかける.",
      "example": {
-      "jp": "きのう ことわりました。",
-      "en": "to refuse (polite past).",
-      "kana": null,
-      "ruby": []
+      "jp": "寝る前に、ドアに鍵をかけました。",
+      "en": "I locked the door before going to bed.",
+      "kana": "ねるまえに、ドアにかぎをかけました。",
+      "ruby": [
+       [
+        "寝",
+        "ね"
+       ],
+       [
+        "る",
+        null
+       ],
+       [
+        "前",
+        "まえ"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "、",
+        null
+       ],
+       [
+        "ド",
+        null
+       ],
+       [
+        "ア",
+        null
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "鍵",
+        "かぎ"
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "か",
+        null
+       ],
+       [
+        "け",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "formation": "ドアに鍵をかける → ドアに鍵(かぎ)をかけます。 | (door/room) に鍵をかける",
+     "form": {
+      "base": "ドアに鍵をかける",
+      "kanji": "ドアに鍵をかけます",
+      "kana": "ドアにかぎをかけます"
+     },
+     "extra": false
     },
     {
-     "pattern": "ことわる → ことわって (て-form)",
-     "meaning": "Te-form of \"to refuse\" — request: ことわってください",
+     "pattern": "〜が足りる",
+     "meaning": "足りる (to be enough) takes が for what is sufficient: (thing) が足りる.",
      "example": {
-      "jp": "ことわってください。",
-      "en": "Please to refuse.",
-      "kana": null,
-      "ruby": []
+      "jp": "お金が足りません。",
+      "en": "I don't have enough money.",
+      "kana": "おかねがたりません。",
+      "ruby": [
+       [
+        "お",
+        null
+       ],
+       [
+        "金",
+        "かね"
+       ],
+       [
+        "が",
+        null
+       ],
+       [
+        "足",
+        "た"
+       ],
+       [
+        "り",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "せ",
+        null
+       ],
+       [
+        "ん",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "formation": "お金が足りる → お金(かね)が足(た)ります。 | (thing) が足りる",
+     "form": {
+      "base": "お金が足りる",
+      "kanji": "お金が足ります",
+      "kana": "おかねがたります"
+     },
+     "extra": false
     },
     {
-     "pattern": "せつめいする → せつめいします",
-     "meaning": "Polite present/future of \"to explain\"",
+     "pattern": "〜に慣れる",
+     "meaning": "慣れる (to get used to) takes に for what you get used to: (thing) に慣れる.",
      "example": {
-      "jp": "せつめいします。",
-      "en": "to explain (polite).",
-      "kana": null,
-      "ruby": []
+      "jp": "私は新しい仕事に慣れました。",
+      "en": "I got used to my new job.",
+      "kana": "わたしはあたらしいしごとになれました。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "新",
+        "あたら"
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "仕事",
+        "しごと"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "慣",
+        "な"
+       ],
+       [
+        "れ",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "formation": "仕事に慣れる → 仕事(しごと)に慣(な)れました。 | (thing) に慣れる",
+     "form": {
+      "base": "仕事に慣れる",
+      "kanji": "仕事に慣れました",
+      "kana": "しごとになれました"
+     },
+     "extra": false
     },
     {
-     "pattern": "せつめいする → せつめいしません",
-     "meaning": "Polite negative of \"to explain\"",
+     "pattern": "〜にお祈りする",
+     "meaning": "お祈りする (to pray) takes に for the deity you pray to: (deity) にお祈りする.",
      "example": {
-      "jp": "せつめいしません。",
-      "en": "not to explain (polite).",
-      "kana": null,
-      "ruby": []
+      "jp": "神様にお祈りしました。",
+      "en": "I prayed to God.",
+      "kana": "かみさまにおいのりしました。",
+      "ruby": [
+       [
+        "神様",
+        "かみさま"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "お",
+        null
+       ],
+       [
+        "祈",
+        "いの"
+       ],
+       [
+        "り",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "formation": "神様にお祈りする → 神様(かみさま)にお祈(いの)りします。 | (deity) にお祈りする",
+     "form": {
+      "base": "神様にお祈りする",
+      "kanji": "神様にお祈りします",
+      "kana": "かみさまにおいのりします"
+     },
+     "extra": false
     },
     {
-     "pattern": "せつめいする → せつめいしました",
-     "meaning": "Polite past of \"to explain\"",
+     "pattern": "〜に就職する",
+     "meaning": "就職する (to get a full-time job) takes に for the company: (company) に就職する.",
      "example": {
-      "jp": "きのう せつめいしました。",
-      "en": "to explain (polite past).",
-      "kana": null,
-      "ruby": []
+      "jp": "私は銀行に就職しました。",
+      "en": "I got a full-time job at a bank.",
+      "kana": "わたしはぎんこうにしゅうしょくしました。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "銀行",
+        "ぎんこう"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "就職",
+        "しゅうしょく"
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "formation": "銀行に就職する → 銀行(ぎんこう)に就職(しゅうしょく)します。 | (company) に就職する",
+     "form": {
+      "base": "銀行に就職する",
+      "kanji": "銀行に就職します",
+      "kana": "ぎんこうにしゅうしょくします"
+     },
+     "extra": false
     },
     {
-     "pattern": "せつめいする → せつめいして (て-form)",
-     "meaning": "Te-form of \"to explain\" — request: せつめいしてください",
+     "pattern": "〜と離婚する",
+     "meaning": "離婚する (to get a divorce) takes と for the person you divorce: (person) と離婚する.",
      "example": {
-      "jp": "せつめいしてください。",
-      "en": "Please to explain.",
-      "kana": null,
-      "ruby": []
+      "jp": "彼女は夫と離婚しました。",
+      "en": "She divorced her husband.",
+      "kana": "かのじょはおっととりこんしました。",
+      "ruby": [
+       [
+        "彼女",
+        "かのじょ"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "夫",
+        "おっと"
+       ],
+       [
+        "と",
+        null
+       ],
+       [
+        "離婚",
+        "りこん"
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "あんないする → あんないします",
-     "meaning": "Polite present/future of \"to guide; show around\"",
-     "example": {
-      "jp": "あんないします。",
-      "en": "to guide; show around (polite).",
-      "kana": null,
-      "ruby": []
+     "formation": "夫と離婚する → 夫(おっと)と離婚(りこん)しました。 | (person) と離婚する",
+     "form": {
+      "base": "夫と離婚する",
+      "kanji": "夫と離婚しました",
+      "kana": "おっととりこんしました"
      },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "あんないする → あんないしません",
-     "meaning": "Polite negative of \"to guide; show around\"",
-     "example": {
-      "jp": "あんないしません。",
-      "en": "not to guide; show around (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "あんないする → あんないしました",
-     "meaning": "Polite past of \"to guide; show around\"",
-     "example": {
-      "jp": "きのう あんないしました。",
-      "en": "to guide; show around (polite past).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "あんないする → あんないして (て-form)",
-     "meaning": "Te-form of \"to guide; show around\" — request: あんないしてください",
-     "example": {
-      "jp": "あんないしてください。",
-      "en": "Please to guide; show around.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おこる → おこります",
-     "meaning": "Polite present/future of \"to get angry\"",
-     "example": {
-      "jp": "おこります。",
-      "en": "to get angry (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おこる → おこりません",
-     "meaning": "Polite negative of \"to get angry\"",
-     "example": {
-      "jp": "おこりません。",
-      "en": "not to get angry (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おこる → おこりました",
-     "meaning": "Polite past of \"to get angry\"",
-     "example": {
-      "jp": "きのう おこりました。",
-      "en": "to get angry (polite past).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おこる → おこって (て-form)",
-     "meaning": "Te-form of \"to get angry\" — request: おこってください",
-     "example": {
-      "jp": "おこってください。",
-      "en": "Please to get angry.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おもしろい → おもしろいです",
-     "meaning": "Affirmative present of \"interesting; funny\"",
-     "example": {
-      "jp": "おもしろいです。",
-      "en": "It is interesting; funny.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おもしろい → おもしろくないです",
-     "meaning": "Negative of \"interesting; funny\"",
-     "example": {
-      "jp": "おもしろくないです。",
-      "en": "It is not interesting; funny.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おもしろい → おもしろかったです",
-     "meaning": "Past of \"interesting; funny\"",
-     "example": {
-      "jp": "きのうはおもしろかったです。",
-      "en": "It was interesting; funny yesterday.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おもしろい → おもしろくて",
-     "meaning": "Te-form of \"interesting; funny\" (connects)",
-     "example": {
-      "jp": "おもしろくてきれいです。",
-      "en": "It is interesting; funny and pretty.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "〜らしい",
-     "meaning": "I heard; it seems (hearsay)",
-     "example": {
-      "jp": "けっこんするらしいです。",
-      "en": "I heard they are getting married.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "〜みたい",
-     "meaning": "Looks like (casual)",
-     "example": {
-      "jp": "ねこみたいにかわいい。",
-      "en": "Cute like a cat.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "だって",
-     "meaning": "Because; after all (casual)",
-     "example": {
-      "jp": "だって、すきだから。",
-      "en": "Because I like it, that’s why.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "しょうがない",
-     "meaning": "It can’t be helped",
-     "example": {
-      "jp": "しょうがないね。",
-      "en": "It can’t be helped.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "extra": false
     }
    ],
    "vocab": [
     {
      "id": "v17-001",
      "lesson": 17,
-     "japanese": "ぐち",
-     "reading": "guchi",
-     "english": "grumbling; complaint",
+     "japanese": "あかちゃん",
+     "reading": "akachan",
+     "english": "baby",
      "type": "noun",
-     "kanji": "愚痴",
+     "kanji": "赤ちゃん",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19701,11 +20279,11 @@
     {
      "id": "v17-002",
      "lesson": 17,
-     "japanese": "うわさ",
-     "reading": "uwasa",
-     "english": "rumor; gossip",
+     "japanese": "おきゃくさん",
+     "reading": "okyakusan",
+     "english": "guest; visitor; client; customer",
      "type": "noun",
-     "kanji": "噂",
+     "kanji": "お客さん",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19715,11 +20293,11 @@
     {
      "id": "v17-003",
      "lesson": 17,
-     "japanese": "おもしろい",
-     "reading": "omoshiroi",
-     "english": "interesting; funny",
-     "type": "adj-i",
-     "kanji": "面白い",
+     "japanese": "しゅしょう",
+     "reading": "shushou",
+     "english": "prime minister",
+     "type": "noun",
+     "kanji": "首相",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19729,11 +20307,11 @@
     {
      "id": "v17-004",
      "lesson": 17,
-     "japanese": "かなしい",
-     "reading": "kanashii",
-     "english": "sad",
-     "type": "adj-i",
-     "kanji": "悲しい",
+     "japanese": "サラリーマン",
+     "reading": "sarariiman",
+     "english": "salaryman; office worker",
+     "type": "noun",
+     "kanji": null,
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19743,11 +20321,11 @@
     {
      "id": "v17-005",
      "lesson": 17,
-     "japanese": "うれしい",
-     "reading": "ureshii",
-     "english": "happy; glad",
-     "type": "adj-i",
-     "kanji": "嬉しい",
+     "japanese": "きゅうりょう",
+     "reading": "kyuuryou",
+     "english": "salary",
+     "type": "noun",
+     "kanji": "給料",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19757,11 +20335,11 @@
     {
      "id": "v17-006",
      "lesson": 17,
-     "japanese": "こわい",
-     "reading": "kowai",
-     "english": "scary",
-     "type": "adj-i",
-     "kanji": "怖い",
+     "japanese": "ざんぎょう",
+     "reading": "zangyou",
+     "english": "overtime work",
+     "type": "noun",
+     "kanji": "残業",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19771,67 +20349,53 @@
     {
      "id": "v17-007",
      "lesson": 17,
-     "japanese": "あんないする",
-     "reading": "annaisuru",
-     "english": "to guide; show around",
-     "type": "verb",
-     "kanji": "案内する",
+     "japanese": "パンダ",
+     "reading": "panda",
+     "english": "panda",
+     "type": "noun",
+     "kanji": null,
      "extra": false,
-     "keigo": "ご案内なさる",
-     "keigoKana": "ごあんないなさる",
-     "keigoMasu": "ご案内なさいます",
-     "keigoAlt": [
-      "案内なさる",
-      "あんないなさる",
-      "案内なさいます",
-      "ご案内になる",
-      "ごあんないになる",
-      "ご案内になります"
-     ]
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
     },
     {
      "id": "v17-008",
      "lesson": 17,
-     "japanese": "せつめいする",
-     "reading": "setsumeisuru",
-     "english": "to explain",
-     "type": "verb",
-     "kanji": "説明する",
+     "japanese": "コンタクト",
+     "reading": "kontakuto",
+     "english": "contact lenses",
+     "type": "noun",
+     "kanji": null,
      "extra": false,
-     "keigo": "ご説明なさる",
-     "keigoKana": "ごせつめいなさる",
-     "keigoMasu": "ご説明なさいます",
-     "keigoAlt": [
-      "説明なさる",
-      "せつめいなさる",
-      "説明なさいます",
-      "ご説明になる",
-      "ごせつめいになる",
-      "ご説明になります"
-     ]
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
     },
     {
      "id": "v17-009",
      "lesson": 17,
-     "japanese": "ことわる",
-     "reading": "kotowaru",
-     "english": "to refuse; decline",
-     "type": "verb",
-     "kanji": "断る",
+     "japanese": "ひげ",
+     "reading": "hige",
+     "english": "beard",
+     "type": "noun",
+     "kanji": null,
      "extra": false,
-     "keigo": "お断りになる",
-     "keigoKana": "おことわりになる",
-     "keigoMasu": "お断りになります",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v17-010",
      "lesson": 17,
-     "japanese": "かんがえ",
-     "reading": "kangae",
-     "english": "thought; idea",
+     "japanese": "ブーツ",
+     "reading": "buutsu",
+     "english": "boots",
      "type": "noun",
-     "kanji": "考え",
+     "kanji": null,
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19841,11 +20405,11 @@
     {
      "id": "v17-011",
      "lesson": 17,
-     "japanese": "ぶちょう",
-     "reading": "buchou",
-     "english": "department manager",
+     "japanese": "かぎ",
+     "reading": "kagi",
+     "english": "lock; key",
      "type": "noun",
-     "kanji": "部長",
+     "kanji": null,
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19855,39 +20419,39 @@
     {
      "id": "v17-012",
      "lesson": 17,
-     "japanese": "こまる",
-     "reading": "komaru (komarimasu)",
-     "english": "to be troubled",
-     "type": "verb-u",
-     "kanji": "困る",
+     "japanese": "たからくじ",
+     "reading": "takarakuji",
+     "english": "lottery",
+     "type": "noun",
+     "kanji": "宝くじ",
      "extra": false,
-     "keigo": "お困りになる",
-     "keigoKana": "おこまりになる",
-     "keigoMasu": "お困りになります",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v17-013",
      "lesson": 17,
-     "japanese": "あきらめる",
-     "reading": "akirameru (akiramemasu)",
-     "english": "to give up",
-     "type": "verb-ru",
-     "kanji": "諦める",
+     "japanese": "かみ",
+     "reading": "kami",
+     "english": "paper",
+     "type": "noun",
+     "kanji": "紙",
      "extra": false,
-     "keigo": "お諦めになる",
-     "keigoKana": "おあきらめになる",
-     "keigoMasu": "お諦めになります",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v17-014",
      "lesson": 17,
-     "japanese": "うらやましい",
-     "reading": "urayamashii",
-     "english": "envious",
-     "type": "adj-i",
-     "kanji": "羨ましい",
+     "japanese": "スプーン",
+     "reading": "supuun",
+     "english": "spoon",
+     "type": "noun",
+     "kanji": null,
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19897,11 +20461,11 @@
     {
      "id": "v17-015",
      "lesson": 17,
-     "japanese": "ざんねん (な)",
-     "reading": "zannen (na)",
-     "english": "disappointing; regrettable",
-     "type": "adj-na",
-     "kanji": "残念",
+     "japanese": "おゆ",
+     "reading": "oyu",
+     "english": "hot water",
+     "type": "noun",
+     "kanji": "お湯",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19911,11 +20475,11 @@
     {
      "id": "v17-016",
      "lesson": 17,
-     "japanese": "うそ",
-     "reading": "uso",
-     "english": "lie",
+     "japanese": "でんしレンジ",
+     "reading": "denshirenji",
+     "english": "microwave oven",
      "type": "noun",
-     "kanji": "嘘",
+     "kanji": "電子レンジ",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19925,11 +20489,11 @@
     {
      "id": "v17-017",
      "lesson": 17,
-     "japanese": "しんじつ",
-     "reading": "shinjitsu",
-     "english": "truth",
+     "japanese": "ヒーター",
+     "reading": "hiitaa",
+     "english": "heater",
      "type": "noun",
-     "kanji": "真実",
+     "kanji": null,
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19939,11 +20503,11 @@
     {
      "id": "v17-018",
      "lesson": 17,
-     "japanese": "なやみ",
-     "reading": "nayami",
-     "english": "worry; trouble",
+     "japanese": "ニュース",
+     "reading": "nyuusu",
+     "english": "news",
      "type": "noun",
-     "kanji": "悩み",
+     "kanji": null,
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19953,11 +20517,11 @@
     {
      "id": "v17-019",
      "lesson": 17,
-     "japanese": "もんく",
-     "reading": "monku",
-     "english": "complaint",
+     "japanese": "かじ",
+     "reading": "kaji",
+     "english": "fire",
      "type": "noun",
-     "kanji": "文句",
+     "kanji": "火事",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19967,11 +20531,11 @@
     {
      "id": "v17-020",
      "lesson": 17,
-     "japanese": "いいかげん (な)",
-     "reading": "iikagen (na)",
-     "english": "irresponsible",
-     "type": "adj-na",
-     "kanji": "いい加減",
+     "japanese": "りょこうがいしゃ",
+     "reading": "ryokougaisha",
+     "english": "travel agency",
+     "type": "noun",
+     "kanji": "旅行会社",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19981,11 +20545,11 @@
     {
      "id": "v17-021",
      "lesson": 17,
-     "japanese": "まじめ (な)",
-     "reading": "majime (na)",
-     "english": "serious; diligent",
-     "type": "adj-na",
-     "kanji": "真面目",
+     "japanese": "ショッピングモール",
+     "reading": "shoppingumooru",
+     "english": "shopping mall",
+     "type": "noun",
+     "kanji": null,
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -19995,11 +20559,11 @@
     {
      "id": "v17-022",
      "lesson": 17,
-     "japanese": "きびしい",
-     "reading": "kibishii",
-     "english": "strict",
-     "type": "adj-i",
-     "kanji": "厳しい",
+     "japanese": "りょう",
+     "reading": "ryou",
+     "english": "dormitory",
+     "type": "noun",
+     "kanji": "寮",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -20009,11 +20573,11 @@
     {
      "id": "v17-023",
      "lesson": 17,
-     "japanese": "ねっしん (な)",
-     "reading": "nesshin (na)",
-     "english": "enthusiastic",
-     "type": "adj-na",
-     "kanji": "熱心",
+     "japanese": "ちがい",
+     "reading": "chigai",
+     "english": "difference",
+     "type": "noun",
+     "kanji": "違い",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -20023,11 +20587,11 @@
     {
      "id": "v17-024",
      "lesson": 17,
-     "japanese": "ふしんせつ (な)",
-     "reading": "fushinsetsu (na)",
-     "english": "unkind",
-     "type": "adj-na",
-     "kanji": "不親切",
+     "japanese": "ひみつ",
+     "reading": "himitsu",
+     "english": "secret",
+     "type": "noun",
+     "kanji": "秘密",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -20037,11 +20601,11 @@
     {
      "id": "v17-025",
      "lesson": 17,
-     "japanese": "わがまま (な)",
-     "reading": "wagamama (na)",
-     "english": "selfish",
-     "type": "adj-na",
-     "kanji": null,
+     "japanese": "じゅんび",
+     "reading": "junbi",
+     "english": "preparation",
+     "type": "noun",
+     "kanji": "準備",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -20051,11 +20615,11 @@
     {
      "id": "v17-026",
      "lesson": 17,
-     "japanese": "げんき (な)",
-     "reading": "genki (na)",
-     "english": "healthy; energetic",
-     "type": "adj-na",
-     "kanji": "元気",
+     "japanese": "じぶん",
+     "reading": "jibun",
+     "english": "oneself",
+     "type": "noun",
+     "kanji": "自分",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -20065,72 +20629,68 @@
     {
      "id": "v17-027",
      "lesson": 17,
-     "japanese": "きにする",
-     "reading": "kinisuru",
-     "english": "to worry about",
-     "type": "expression",
-     "kanji": "気にする",
+     "japanese": "あぶない",
+     "reading": "abunai",
+     "english": "dangerous",
+     "type": "adj-i",
+     "kanji": "危ない",
      "extra": false,
-     "keigo": "お気になさる",
-     "keigoKana": "おきになさる",
-     "keigoMasu": "お気になさいます",
-     "keigoAlt": [
-      "気になさる",
-      "きになさる",
-      "気になさいます"
-     ]
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
     },
     {
      "id": "v17-028",
      "lesson": 17,
-     "japanese": "おこる",
-     "reading": "okoru (okorimasu)",
-     "english": "to get angry",
-     "type": "verb-u",
-     "kanji": "怒る",
+     "japanese": "うらやましい",
+     "reading": "urayamashii",
+     "english": "envious",
+     "type": "adj-i",
+     "kanji": null,
      "extra": false,
-     "keigo": "お怒りになる",
-     "keigoKana": "おおこりになる",
-     "keigoMasu": "お怒りになります",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v17-029",
      "lesson": 17,
-     "japanese": "わらう",
-     "reading": "warau (waraimasu)",
-     "english": "to laugh",
-     "type": "verb-u",
-     "kanji": "笑う",
+     "japanese": "すくない",
+     "reading": "sukunai",
+     "english": "a little; a few",
+     "type": "adj-i",
+     "kanji": "少ない",
      "extra": false,
-     "keigo": "お笑いになる",
-     "keigoKana": "おわらいになる",
-     "keigoMasu": "お笑いになります",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v17-030",
      "lesson": 17,
-     "japanese": "なく",
-     "reading": "naku (nakimasu)",
-     "english": "to cry",
-     "type": "verb-u",
-     "kanji": "泣く",
+     "japanese": "つごうがわるい",
+     "reading": "tsugougawarui",
+     "english": "inconvenient; to have a scheduling conflict",
+     "type": "adj-i",
+     "kanji": "都合が悪い",
      "extra": false,
-     "keigo": "お泣きになる",
-     "keigoKana": "おなきになる",
-     "keigoMasu": "お泣きになります",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v17-031",
      "lesson": 17,
-     "japanese": "うわさばなし",
-     "reading": "uwasabanashi",
-     "english": "gossip; rumor talk",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
+     "japanese": "つよい",
+     "reading": "tsuyoi",
+     "english": "strong",
+     "type": "adj-i",
+     "kanji": "強い",
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
@@ -20139,12 +20699,12 @@
     {
      "id": "v17-032",
      "lesson": 17,
-     "japanese": "ないしょ",
-     "reading": "naisho",
-     "english": "secret (keeping quiet)",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
+     "japanese": "さいあく",
+     "reading": "saiaku",
+     "english": "the worst",
+     "type": "adj-na",
+     "kanji": "最悪",
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
@@ -20153,26 +20713,26 @@
     {
      "id": "v17-033",
      "lesson": 17,
-     "japanese": "ひみつ",
-     "reading": "himitsu",
-     "english": "secret",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
+     "japanese": "えらぶ",
+     "reading": "erabu",
+     "english": "to choose; to select",
+     "type": "verb-u",
+     "kanji": "選ぶ",
+     "extra": false,
+     "keigo": "お選びになる",
+     "keigoKana": "おえらびになる",
+     "keigoMasu": "お選びになります",
      "keigoAlt": []
     },
     {
      "id": "v17-034",
      "lesson": 17,
-     "japanese": "じまん",
-     "reading": "jiman",
-     "english": "boast; pride",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
+     "japanese": "おゆをわかす",
+     "reading": "oyuowakasu",
+     "english": "to boil water",
+     "type": "verb-u",
+     "kanji": "お湯を沸かす",
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
@@ -20181,12 +20741,12 @@
     {
      "id": "v17-035",
      "lesson": 17,
-     "japanese": "ねたみ",
-     "reading": "netami",
-     "english": "jealousy; envy",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
+     "japanese": "かみをとかす",
+     "reading": "kamiotokasu",
+     "english": "to comb one's hair",
+     "type": "verb-u",
+     "kanji": "髪をとかす",
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
@@ -20195,12 +20755,12 @@
     {
      "id": "v17-036",
      "lesson": 17,
-     "japanese": "けんか",
-     "reading": "kenka",
-     "english": "quarrel; fight",
-     "type": "noun",
+     "japanese": "ひげをそる",
+     "reading": "higeosoru",
+     "english": "to shave one's beard",
+     "type": "verb-u",
      "kanji": null,
-     "extra": true,
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
@@ -20209,40 +20769,40 @@
     {
      "id": "v17-037",
      "lesson": 17,
-     "japanese": "なかなおり",
-     "reading": "nakanaori",
-     "english": "reconciliation",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
+     "japanese": "ぬぐ",
+     "reading": "nugu",
+     "english": "to take off (clothes)",
+     "type": "verb-u",
+     "kanji": "脱ぐ",
+     "extra": false,
+     "keigo": "お脱ぎになる",
+     "keigoKana": "おぬぎになる",
+     "keigoMasu": "お脱ぎになります",
      "keigoAlt": []
     },
     {
      "id": "v17-038",
      "lesson": 17,
-     "japanese": "わるぐち",
-     "reading": "waruguchi",
-     "english": "badmouthing",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
+     "japanese": "こむ",
+     "reading": "komu",
+     "english": "to get crowded",
+     "type": "verb-u",
+     "kanji": "混む",
+     "extra": false,
+     "keigo": "お混みになる",
+     "keigoKana": "おこみになる",
+     "keigoMasu": "お混みになります",
      "keigoAlt": []
     },
     {
      "id": "v17-039",
      "lesson": 17,
-     "japanese": "くちぐせ",
-     "reading": "kuchiguse",
-     "english": "habitual phrase",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
+     "japanese": "たからくじにあたる",
+     "reading": "takarakujiniataru",
+     "english": "to win a lottery",
+     "type": "verb-u",
+     "kanji": "宝くじに当たる",
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
@@ -20251,12 +20811,289 @@
     {
      "id": "v17-040",
      "lesson": 17,
-     "japanese": "ほんね",
-     "reading": "honne",
-     "english": "true feelings",
-     "type": "noun",
+     "japanese": "いれる",
+     "reading": "ireru",
+     "english": "to make tea, coffee, etc.",
+     "type": "verb-ru",
      "kanji": null,
-     "extra": true,
+     "extra": false,
+     "keigo": "おいれになる",
+     "keigoKana": "おいれになる",
+     "keigoMasu": "おいれになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-041",
+     "lesson": 17,
+     "japanese": "うまれる",
+     "reading": "umareru",
+     "english": "to be born",
+     "type": "verb-ru",
+     "kanji": "生まれる",
+     "extra": false,
+     "keigo": "お生まれになる",
+     "keigoKana": "おうまれになる",
+     "keigoMasu": "お生まれになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-042",
+     "lesson": 17,
+     "japanese": "かぎをかける",
+     "reading": "kagiokakeru",
+     "english": "to lock",
+     "type": "verb-ru",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-043",
+     "lesson": 17,
+     "japanese": "たりる",
+     "reading": "tariru",
+     "english": "to be sufficient; to be enough",
+     "type": "verb-ru",
+     "kanji": "足りる",
+     "extra": false,
+     "keigo": "お足りになる",
+     "keigoKana": "おたりになる",
+     "keigoMasu": "お足りになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-044",
+     "lesson": 17,
+     "japanese": "なれる",
+     "reading": "nareru",
+     "english": "to get used to...",
+     "type": "verb-ru",
+     "kanji": "慣れる",
+     "extra": false,
+     "keigo": "お慣れになる",
+     "keigoKana": "おなれになる",
+     "keigoMasu": "お慣れになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-045",
+     "lesson": 17,
+     "japanese": "おいのりする",
+     "reading": "oinorisuru",
+     "english": "to pray",
+     "type": "verb-irr",
+     "kanji": "お祈りする",
+     "extra": false,
+     "keigo": "お祈りなさる",
+     "keigoKana": "おいのりなさる",
+     "keigoMasu": "お祈りなさいます",
+     "keigoAlt": [
+      "お祈りになる",
+      "おいのりになる",
+      "お祈りになります"
+     ]
+    },
+    {
+     "id": "v17-046",
+     "lesson": 17,
+     "japanese": "けしょうする",
+     "reading": "keshousuru",
+     "english": "to put makeup on",
+     "type": "verb-irr",
+     "kanji": "化粧する",
+     "extra": false,
+     "keigo": "お化粧なさる",
+     "keigoKana": "おけしょうなさる",
+     "keigoMasu": "お化粧なさいます",
+     "keigoAlt": [
+      "化粧なさる",
+      "けしょうなさる",
+      "化粧なさいます",
+      "お化粧になる",
+      "おけしょうになる",
+      "お化粧になります"
+     ]
+    },
+    {
+     "id": "v17-047",
+     "lesson": 17,
+     "japanese": "しゅうしょくする",
+     "reading": "shuushokusuru",
+     "english": "to get a full-time job (at...)",
+     "type": "verb-irr",
+     "kanji": "就職する",
+     "extra": false,
+     "keigo": "ご就職なさる",
+     "keigoKana": "ごしゅうしょくなさる",
+     "keigoMasu": "ご就職なさいます",
+     "keigoAlt": [
+      "就職なさる",
+      "しゅうしょくなさる",
+      "就職なさいます",
+      "ご就職になる",
+      "ごしゅうしょくになる",
+      "ご就職になります"
+     ]
+    },
+    {
+     "id": "v17-048",
+     "lesson": 17,
+     "japanese": "りこんする",
+     "reading": "rikonsuru",
+     "english": "to get a divorce",
+     "type": "verb-irr",
+     "kanji": "離婚する",
+     "extra": false,
+     "keigo": "ご離婚なさる",
+     "keigoKana": "ごりこんなさる",
+     "keigoMasu": "ご離婚なさいます",
+     "keigoAlt": [
+      "離婚なさる",
+      "りこんなさる",
+      "離婚なさいます",
+      "ご離婚になる",
+      "ごりこんになる",
+      "ご離婚になります"
+     ]
+    },
+    {
+     "id": "v17-049",
+     "lesson": 17,
+     "japanese": "する",
+     "reading": "suru",
+     "english": "to wear small items (necktie, watch, etc.)",
+     "type": "verb-irr",
+     "kanji": null,
+     "extra": false,
+     "keigo": "なさる",
+     "keigoKana": "なさる",
+     "keigoMasu": "なさいます",
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-050",
+     "lesson": 17,
+     "japanese": "ずいぶん",
+     "reading": "zuibun",
+     "english": "very",
+     "type": "adverb",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-051",
+     "lesson": 17,
+     "japanese": "たとえば",
+     "reading": "tatoeba",
+     "english": "for example",
+     "type": "adverb",
+     "kanji": "例えば",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-052",
+     "lesson": 17,
+     "japanese": "〜にくらべて",
+     "reading": "~nikurabete",
+     "english": "compared with...",
+     "type": "expression",
+     "kanji": "〜に比べて",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-053",
+     "lesson": 17,
+     "japanese": "〜によると",
+     "reading": "~niyoruto",
+     "english": "according to...",
+     "type": "expression",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-054",
+     "lesson": 17,
+     "japanese": "まえ",
+     "reading": "mae",
+     "english": "before...",
+     "type": "noun",
+     "kanji": "前",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-055",
+     "lesson": 17,
+     "japanese": "やっぱり",
+     "reading": "yappari",
+     "english": "after all",
+     "type": "adverb",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-056",
+     "lesson": 17,
+     "japanese": "〜かな",
+     "reading": "~kana",
+     "english": "I wonder... (casual)",
+     "type": "expression",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-057",
+     "lesson": 17,
+     "japanese": "そうか",
+     "reading": "souka",
+     "english": "I see. (casual)",
+     "type": "expression",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v17-058",
+     "lesson": 17,
+     "japanese": "おめでとうございます",
+     "reading": "omedetougozaimasu",
+     "english": "Congratulations!",
+     "type": "greeting",
+     "kanji": null,
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,

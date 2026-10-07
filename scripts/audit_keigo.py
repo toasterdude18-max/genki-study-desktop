@@ -22,14 +22,14 @@ PREFIX_RULES = {
     "説明": "ご", "紹介": "ご", "挨拶": "ご", "報告": "ご", "遠慮": "ご",
     "招待": "ご", "勘違い": "ご", "混乱": "ご", "感動": "ご", "相談": "ご",
     "注意": "ご", "観光": "ご", "参加": "ご", "卒業": "ご", "予約": "ご",
-    "発表": "ご",
+    "発表": "ご", "就職": "ご", "離婚": "ご",
     # conventional お
-    "料理": "お", "散歩": "お", "読書": "お", "気に": "お",
+    "料理": "お", "散歩": "お", "読書": "お", "気に": "お", "化粧": "お",
     # no prefix (never ご/お + noun)
     "失礼": "", "プロポーズ": "",
 }
-# nouns whose ご is part of the noun itself (not an honorific prefix)
-INHERENT = {"ご馳走": "ご"}
+# nouns whose ご/お is part of the noun itself (not an honorific prefix)
+INHERENT = {"ご馳走": "ご", "お祈り": "お"}
 # なる-ending forms that are irregular specials, not the お+stem+になる pattern
 SPECIAL_NARU = {"ごらんになる", "おやすみになる"}
 # する → なさる itself (the base special, not a noun entry)
