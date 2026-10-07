@@ -22637,562 +22637,1151 @@
    "tips": "Honorific (そんけいご): raises the other person. Humble (けんじょうご): lowers yourself. Mixing them up is a common learner mistake.",
    "grammar": [
     {
-     "pattern": "Honorific language (そんけいご)",
-     "meaning": "Respectful language for others' actions",
+     "pattern": "Honorific Verbs",
+     "meaning": "We use special verbs to describe the actions of people whom you respect. These special verbs are called honorific verbs, because they bestow honor on, or exalt, the person performing the activity.",
      "example": {
-      "jp": "ぶちょうはもうおかえりになりました。",
-      "en": "The department manager has already returned.",
-      "kana": null,
-      "ruby": []
+      "jp": "先生は今日学校にいらっしゃいません。",
+      "en": "The professor will (graciously) not go to/come to/be at the school.",
+      "kana": "せんせいはきょうがっこうにいらっしゃいません。",
+      "ruby": [
+       [
+        "先生",
+        "せんせい"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "今日",
+        "きょう"
+       ],
+       [
+        "学校",
+        "がっこう"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "ら",
+        null
+       ],
+       [
+        "っ",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "ゃ",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "せ",
+        null
+       ],
+       [
+        "ん",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "たべる → 召(め)し上(あ)がります。 | special honorific verb / お + verb stem + になる",
+     "form": {
+      "base": "たべる",
+      "kanji": "召し上がります",
+      "kana": "めしあがります"
+     },
      "extra": false
     },
     {
-     "pattern": "Humble language (けんじょうご)",
-     "meaning": "Humble language for your own actions",
+     "pattern": "Giving Respectful Advice",
+     "meaning": "You may hear the form \"お + verb stem + ください\" in public service announcements and in the speech of store attendants. Although such sentences end with ください, it is better to consider that they are (courteously phrased) commands, rather than requests.",
      "example": {
-      "jp": "わたしがあしたおでんわいたします。",
-      "en": "I will call you tomorrow. (humble)",
-      "kana": null,
-      "ruby": []
+      "jp": "切符をお取りください。",
+      "en": "Please take a ticket.",
+      "kana": "きっぷをおとりください。",
+      "ruby": [
+       [
+        "切符",
+        "きっぷ"
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "お",
+        null
+       ],
+       [
+        "取",
+        "と"
+       ],
+       [
+        "り",
+        null
+       ],
+       [
+        "く",
+        null
+       ],
+       [
+        "だ",
+        null
+       ],
+       [
+        "さ",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "とる → お取(と)りください。 | お + verb stem + ください",
+     "form": {
+      "base": "とる",
+      "kanji": "お取りください",
+      "kana": "おとりください"
+     },
      "extra": false
     },
     {
      "pattern": "〜てくれてありがとう",
-     "meaning": "Thank you for doing ~",
+     "meaning": "When you want to express gratitude to someone for a specific action, you can use the te-form + くれてありがとう. If you are thanking someone who needs to be talked to with the honorific language, you should say \"te-form + くださってありがとうございました\".",
      "example": {
-      "jp": "てつだってくれてありがとう。",
-      "en": "Thank you for helping me.",
-      "kana": null,
-      "ruby": []
+      "jp": "手伝ってくれてありがとう。",
+      "en": "Thank you for helping me out.",
+      "kana": "てつだってくれてありがとう。",
+      "ruby": [
+       [
+        "手伝",
+        "てつだ"
+       ],
+       [
+        "っ",
+        null
+       ],
+       [
+        "て",
+        null
+       ],
+       [
+        "く",
+        null
+       ],
+       [
+        "れ",
+        null
+       ],
+       [
+        "て",
+        null
+       ],
+       [
+        "あ",
+        null
+       ],
+       [
+        "り",
+        null
+       ],
+       [
+        "が",
+        null
+       ],
+       [
+        "と",
+        null
+       ],
+       [
+        "う",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "てつだう → 手伝(てつだ)ってくれてありがとう。 | verb te-form + くれてありがとう / くださってありがとうございました",
+     "form": {
+      "base": "てつだう",
+      "kanji": "手伝ってくれてありがとう",
+      "kana": "てつだってくれてありがとう"
+     },
+     "extra": false
+    },
+    {
+     "pattern": "〜てよかったです",
+     "meaning": "Te-form + よかった means \"I'm glad that such and such is/was the case.\" If you want to mention something in the negative in the part before よかった, you can use the negative te-form なくて.",
+     "example": {
+      "jp": "日本語を勉強してよかったです。",
+      "en": "I'm glad that I have studied Japanese.",
+      "kana": "にほんごをべんきょうしてよかったです。",
+      "ruby": [
+       [
+        "日本語",
+        "にほんご"
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "勉強",
+        "べんきょう"
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "て",
+        null
+       ],
+       [
+        "よ",
+        null
+       ],
+       [
+        "か",
+        null
+       ],
+       [
+        "っ",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "で",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
+     },
+     "formation": "べんきょうする → 勉強(べんきょう)してよかったです。 | verb te-form + よかったです / 〜なくてよかったです",
+     "form": {
+      "base": "べんきょうする",
+      "kanji": "勉強してよかったです",
+      "kana": "べんきょうしてよかったです"
+     },
      "extra": false
     },
     {
      "pattern": "〜はずです",
-     "meaning": "Should be; ought to be",
+     "meaning": "You can say something is \"supposed to be the case,\" by adding はずです to a sentence ending in the short form.",
      "example": {
-      "jp": "かれはもうついたはずです。",
-      "en": "He should have arrived by now.",
-      "kana": null,
-      "ruby": []
+      "jp": "今日は日曜日だから、銀行は閉まっているはずです。",
+      "en": "Banks must be closed, because today is a Sunday.",
+      "kana": "きょうはにちようびだから、ぎんこうはしまっているはずです。",
+      "ruby": [
+       [
+        "今日",
+        "きょう"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "日曜日",
+        "にちようび"
+       ],
+       [
+        "だ",
+        null
+       ],
+       [
+        "か",
+        null
+       ],
+       [
+        "ら",
+        null
+       ],
+       [
+        "、",
+        null
+       ],
+       [
+        "銀行",
+        "ぎんこう"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "閉",
+        "し"
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "っ",
+        null
+       ],
+       [
+        "て",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "る",
+        null
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "ず",
+        null
+       ],
+       [
+        "で",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "しまる → 閉(し)まっているはずです。 | short form + はずです",
+     "form": {
+      "base": "しまる",
+      "kanji": "閉まっているはずです",
+      "kana": "しまっているはずです"
+     },
      "extra": false
     },
     {
-     "pattern": "お + verb stem + する",
-     "meaning": "Humble pattern: おはなしする, おみせする",
+     "pattern": "〜を〜まで送る",
+     "meaning": "送る (to walk/drive someone) takes を for the person and まで for the place: (person) を (place) まで送る.",
      "example": {
-      "jp": "あとでおみせします。",
-      "en": "I'll show you later.",
-      "kana": null,
-      "ruby": []
+      "jp": "私は友だちを駅まで送りました。",
+      "en": "I drove my friend to the station.",
+      "kana": "わたしはともだちをえきまでおくりました。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "友",
+        "とも"
+       ],
+       [
+        "だ",
+        null
+       ],
+       [
+        "ち",
+        null
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "駅",
+        "えき"
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "で",
+        null
+       ],
+       [
+        "送",
+        "おく"
+       ],
+       [
+        "り",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "友だちを駅まで送る → 友(とも)だちを駅(えき)まで送(おく)りました。 | (person) を (place) まで送る",
+     "form": {
+      "base": "友だちを駅まで送る",
+      "kanji": "友だちを駅まで送りました",
+      "kana": "ともだちをえきまでおくりました"
+     },
      "extra": false
     },
     {
-     "pattern": "Special honorific verbs",
-     "meaning": "いらっしゃる・なさる・くださる・めしあがる・ごらんになる",
+     "pattern": "〜が決まる",
+     "meaning": "決まる (to be decided) takes が for what is decided: (thing) が決まる.",
      "example": {
-      "jp": "しゃちょうはいらっしゃいます。",
-      "en": "The president is here.",
-      "kana": null,
-      "ruby": []
+      "jp": "予定が決まりました。",
+      "en": "The schedule has been decided.",
+      "kana": "よていがきまりました。",
+      "ruby": [
+       [
+        "予定",
+        "よてい"
+       ],
+       [
+        "が",
+        null
+       ],
+       [
+        "決",
+        "き"
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "り",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "予定が決まる → 予定(よてい)が決(き)まりました。 | (thing) が決まる",
+     "form": {
+      "base": "予定が決まる",
+      "kanji": "予定が決まりました",
+      "kana": "よていがきまりました"
+     },
      "extra": false
     },
     {
-     "pattern": "おっしゃる → おっしゃいます",
-     "meaning": "Polite present/future of \"to say (honorific)\"",
+     "pattern": "〜と知り合う",
+     "meaning": "知り合う (to get acquainted with) takes と for the person: (person) と知り合う.",
      "example": {
-      "jp": "おっしゃいます。",
-      "en": "to say (honorific) (polite).",
-      "kana": null,
-      "ruby": []
+      "jp": "私はたけしさんと知り合いました。",
+      "en": "I got acquainted with Takeshi.",
+      "kana": "わたしはたけしさんとしりあいました。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "け",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "さ",
+        null
+       ],
+       [
+        "ん",
+        null
+       ],
+       [
+        "と",
+        null
+       ],
+       [
+        "知",
+        "し"
+       ],
+       [
+        "り",
+        null
+       ],
+       [
+        "合",
+        "あ"
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おっしゃる → おっしゃいません",
-     "meaning": "Polite negative of \"to say (honorific)\"",
-     "example": {
-      "jp": "おっしゃいません。",
-      "en": "not to say (honorific) (polite).",
-      "kana": null,
-      "ruby": []
+     "formation": "たけしさんと知り合う → たけしさんと知(し)り合(あ)いました。 | (person) と知り合う",
+     "form": {
+      "base": "たけしさんと知り合う",
+      "kanji": "たけしさんと知り合いました",
+      "kana": "たけしさんとしりあいました"
      },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おっしゃる → おっしゃいました",
-     "meaning": "Polite past of \"to say (honorific)\"",
-     "example": {
-      "jp": "きのう おっしゃいました。",
-      "en": "to say (honorific) (polite past).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おっしゃる → おっしゃって (て-form)",
-     "meaning": "Te-form of \"to say (honorific)\" — request: おっしゃってください",
-     "example": {
-      "jp": "おっしゃってください。",
-      "en": "Please to say (honorific).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "いらっしゃる → いらっしゃいます",
-     "meaning": "Polite present/future of \"to be/go/come (honorific)\"",
-     "example": {
-      "jp": "いらっしゃいます。",
-      "en": "to be/go/come (honorific) (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "いらっしゃる → いらっしゃいません",
-     "meaning": "Polite negative of \"to be/go/come (honorific)\"",
-     "example": {
-      "jp": "いらっしゃいません。",
-      "en": "not to be/go/come (honorific) (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "いらっしゃる → いらっしゃいました",
-     "meaning": "Polite past of \"to be/go/come (honorific)\"",
-     "example": {
-      "jp": "きのう いらっしゃいました。",
-      "en": "to be/go/come (honorific) (polite past).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "いらっしゃる → いらっしゃって (て-form)",
-     "meaning": "Te-form of \"to be/go/come (honorific)\" — request: いらっしゃってください",
-     "example": {
-      "jp": "いらっしゃってください。",
-      "en": "Please to be/go/come (honorific).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "めしあがる → めしあがります",
-     "meaning": "Polite present/future of \"to eat/drink (honorific)\"",
-     "example": {
-      "jp": "めしあがります。",
-      "en": "to eat/drink (honorific) (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "めしあがる → めしあがりません",
-     "meaning": "Polite negative of \"to eat/drink (honorific)\"",
-     "example": {
-      "jp": "めしあがりません。",
-      "en": "not to eat/drink (honorific) (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "めしあがる → めしあがりました",
-     "meaning": "Polite past of \"to eat/drink (honorific)\"",
-     "example": {
-      "jp": "きのう めしあがりました。",
-      "en": "to eat/drink (honorific) (polite past).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "めしあがる → めしあがって (て-form)",
-     "meaning": "Te-form of \"to eat/drink (honorific)\" — request: めしあがってください",
-     "example": {
-      "jp": "めしあがってください。",
-      "en": "Please to eat/drink (honorific).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "ごらんになる → ごらんになります",
-     "meaning": "Polite present/future of \"to look (honorific)\"",
-     "example": {
-      "jp": "ごらんになります。",
-      "en": "to look (honorific) (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "ごらんになる → ごらんになりません",
-     "meaning": "Polite negative of \"to look (honorific)\"",
-     "example": {
-      "jp": "ごらんになりません。",
-      "en": "not to look (honorific) (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "ごらんになる → ごらんになりました",
-     "meaning": "Polite past of \"to look (honorific)\"",
-     "example": {
-      "jp": "きのう ごらんになりました。",
-      "en": "to look (honorific) (polite past).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "ごらんになる → ごらんになって (て-form)",
-     "meaning": "Te-form of \"to look (honorific)\" — request: ごらんになってください",
-     "example": {
-      "jp": "ごらんになってください。",
-      "en": "Please to look (honorific).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "めいし → めいしです",
-     "meaning": "Affirmative present: is business card",
-     "example": {
-      "jp": "めいしです。",
-      "en": "I am a business card.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "めいし → めいしじゃないです",
-     "meaning": "Negative: is not business card",
-     "example": {
-      "jp": "めいしじゃないです。",
-      "en": "I am not a business card.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "めいし → めいしでした",
-     "meaning": "Past: was business card",
-     "example": {
-      "jp": "めいしでした。",
-      "en": "I was a business card.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "めいし → めいしで",
-     "meaning": "Te-form of Nです (connects)",
-     "example": {
-      "jp": "めいしで、にほんじんです。",
-      "en": "I am a business card and I am Japanese.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "〜させていただく",
-     "meaning": "Super-humble: allow me to ~",
-     "example": {
-      "jp": "はなしをさせていただきます。",
-      "en": "Allow me to speak.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "〜でいらっしゃいますか",
-     "meaning": "Honorific です (polite question)",
-     "example": {
-      "jp": "どちらでいらっしゃいますか。",
-      "en": "Where are you from? (honorific)",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "お/ご + noun (honorific)",
-     "meaning": "Polite noun prefix: おなまえ, ごちゅうい",
-     "example": {
-      "jp": "ごちゅういください。",
-      "en": "Please take note.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "〜まして",
-     "meaning": "Humble connective form",
-     "example": {
-      "jp": "はじめまして、もうします。",
-      "en": "It is a pleasure to meet you; my name is.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "いる／行く／来る → いらっしゃる",
-     "meaning": "To be / to go / to come (honorific)",
-     "example": {
-      "jp": "しゃちょうはいらっしゃいます。",
-      "en": "The company president is here.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
      "extra": false
     },
     {
-     "pattern": "食べる／飲む → 召し上がる",
-     "meaning": "To eat / to drink (honorific)",
+     "pattern": "〜を〜に呼ぶ",
+     "meaning": "呼ぶ (to invite) takes を for the person and に for the place/event: (person) を (place/event) に呼ぶ.",
      "example": {
-      "jp": "どうぞめしあがってください。",
-      "en": "Please help yourself (eat).",
-      "kana": null,
-      "ruby": []
+      "jp": "私は友だちを家に呼びました。",
+      "en": "I invited a friend to my house.",
+      "kana": "わたしはともだちをうちによびました。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "友",
+        "とも"
+       ],
+       [
+        "だ",
+        null
+       ],
+       [
+        "ち",
+        null
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "家",
+        "うち"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "呼",
+        "よ"
+       ],
+       [
+        "び",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "友だちを家に呼ぶ → 友(とも)だちを家(うち)に呼(よ)びました。 | (person) を (place/event) に呼ぶ",
+     "form": {
+      "base": "友だちを家に呼ぶ",
+      "kanji": "友だちを家に呼びました",
+      "kana": "ともだちをうちによびました"
+     },
      "extra": false
     },
     {
-     "pattern": "くれる → くださる",
-     "meaning": "To give (to me/us) (honorific)",
+     "pattern": "〜に引っ越す",
+     "meaning": "引っ越す (to move to another place to live) takes に for the destination: (place) に引っ越す.",
      "example": {
-      "jp": "おかねをくださいました。",
-      "en": "They kindly gave me money.",
-      "kana": null,
-      "ruby": []
+      "jp": "私は大阪に引っ越しました。",
+      "en": "I moved to Osaka.",
+      "kana": "わたしはおおさかにひっこしました。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "大阪",
+        "おおさか"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "引",
+        "ひ"
+       ],
+       [
+        "っ",
+        null
+       ],
+       [
+        "越",
+        "こ"
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "大阪に引っ越す → 大阪(おおさか)に引(ひ)っ越(こ)しました。 | (place) に引っ越す",
+     "form": {
+      "base": "大阪に引っ越す",
+      "kanji": "大阪に引っ越しました",
+      "kana": "おおさかにひっこしました"
+     },
      "extra": false
     },
     {
-     "pattern": "する → なさる",
-     "meaning": "To do (honorific)",
+     "pattern": "〜に寄る",
+     "meaning": "寄る (to stop by) takes に for the place: (place) に寄る.",
      "example": {
-      "jp": "なにをなさいますか。",
-      "en": "What will you do? (honorific)",
-      "kana": null,
-      "ruby": []
+      "jp": "私は駅に寄りました。",
+      "en": "I stopped by the station.",
+      "kana": "わたしはえきによりました。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "駅",
+        "えき"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "寄",
+        "よ"
+       ],
+       [
+        "り",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "駅に寄る → 駅(えき)に寄(よ)りました。 | (place) に寄る",
+     "form": {
+      "base": "駅に寄る",
+      "kanji": "駅に寄りました",
+      "kana": "えきによりました"
+     },
      "extra": false
     },
     {
-     "pattern": "寝る → お休みになる",
-     "meaning": "To sleep / rest (honorific)",
+     "pattern": "〜に遅れる",
+     "meaning": "遅れる (to become late) takes に for what you are late for: (event) に遅れる.",
      "example": {
-      "jp": "ゆっくりおやすみになりました。",
-      "en": "They rested well. (honorific)",
-      "kana": null,
-      "ruby": []
+      "jp": "私は授業に遅れました。",
+      "en": "I was late for class.",
+      "kana": "わたしはじゅぎょうにおくれました。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "授業",
+        "じゅぎょう"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "遅",
+        "おく"
+       ],
+       [
+        "れ",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "授業に遅れる → 授業(じゅぎょう)に遅(おく)れました。 | (event) に遅れる",
+     "form": {
+      "base": "授業に遅れる",
+      "kanji": "授業に遅れました",
+      "kana": "じゅぎょうにおくれました"
+     },
      "extra": false
     },
     {
-     "pattern": "見る → ご覧になる",
-     "meaning": "To look / see (honorific)",
+     "pattern": "〜にかける",
+     "meaning": "かける (to sit down) takes に for the seat: (seat) にかける.",
      "example": {
-      "jp": "このほんをごらんになりましたか。",
-      "en": "Have you looked at this book? (honorific)",
-      "kana": null,
-      "ruby": []
+      "jp": "私はいすにかけました。",
+      "en": "I sat down on the chair.",
+      "kana": "わたしはいすにかけました。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "か",
+        null
+       ],
+       [
+        "け",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "いすにかける → いすにかけました。 | (seat) にかける",
+     "form": {
+      "base": "いすにかける",
+      "kanji": "いすにかけました",
+      "kana": "いすにかけました"
+     },
      "extra": false
     },
     {
-     "pattern": "言う → おっしゃる",
-     "meaning": "To say (honorific)",
+     "pattern": "〜にもてる",
+     "meaning": "もてる (to be popular romantically) takes に for the people: (people) にもてる.",
      "example": {
-      "jp": "そうおっしゃいました。",
-      "en": "That is what they said. (honorific)",
-      "kana": null,
-      "ruby": []
+      "jp": "たけしさんは女の人にもてます。",
+      "en": "Takeshi is popular with girls.",
+      "kana": "たけしさんはおんなのひとにもてます。",
+      "ruby": [
+       [
+        "た",
+        null
+       ],
+       [
+        "け",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "さ",
+        null
+       ],
+       [
+        "ん",
+        null
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "女",
+        "おんな"
+       ],
+       [
+        "の",
+        null
+       ],
+       [
+        "人",
+        "ひと"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "も",
+        null
+       ],
+       [
+        "て",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "女の人にもてる → 女(おんな)の人(ひと)にもてます。 | (people) にもてる",
+     "form": {
+      "base": "女の人にもてる",
+      "kanji": "女の人にもてます",
+      "kana": "おんなのひとにもてます"
+     },
      "extra": false
     },
     {
-     "pattern": "〜ている → 〜ていらっしゃる",
-     "meaning": "To be doing (honorific of the ongoing form)",
+     "pattern": "〜に〜をごちそうする",
+     "meaning": "ごちそうする (to treat someone to a meal) takes に for the person and を for the meal: (person) に (meal) をごちそうする.",
      "example": {
-      "jp": "しっていますか／ごぞんじですか。",
-      "en": "Do you know? (honorific)",
-      "kana": null,
-      "ruby": []
+      "jp": "私は友だちに晩ごはんをごちそうしました。",
+      "en": "I treated my friend to dinner.",
+      "kana": "わたしはともだちにばんごはんをごちそうしました。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "友",
+        "とも"
+       ],
+       [
+        "だ",
+        null
+       ],
+       [
+        "ち",
+        null
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "晩",
+        "ばん"
+       ],
+       [
+        "ご",
+        null
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "ん",
+        null
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "ご",
+        null
+       ],
+       [
+        "ち",
+        null
+       ],
+       [
+        "そ",
+        null
+       ],
+       [
+        "う",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "友だちに晩ごはんをごちそうする → 友(とも)だちに晩(ばん)ごはんをごちそうしました。 | (person) に (meal) をごちそうする",
+     "form": {
+      "base": "友だちに晩ごはんをごちそうする",
+      "kanji": "友だちに晩ごはんをごちそうしました",
+      "kana": "ともだちにばんごはんをごちそうしました"
+     },
      "extra": false
     },
     {
-     "pattern": "お + ます-stem + になる",
-     "meaning": "Honorific for regular verbs: 読む→お読みになる, 待つ→お待ちになる",
+     "pattern": "〜を〜に招待する",
+     "meaning": "招待する (to invite someone to an event/a place) takes を for the person and に for the event/place: (person) を (event/place) に招待する.",
      "example": {
-      "jp": "おかきになりました。",
-      "en": "They wrote it. (honorific)",
-      "kana": null,
-      "ruby": []
+      "jp": "私は友だちを家に招待しました。",
+      "en": "I invited my friend to my house.",
+      "kana": "わたしはともだちをうちにしょうたいしました。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "友",
+        "とも"
+       ],
+       [
+        "だ",
+        null
+       ],
+       [
+        "ち",
+        null
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "家",
+        "うち"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "招待",
+        "しょうたい"
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": false
-    },
-    {
-     "pattern": "ご／お + Noun + なさる",
-     "meaning": "Honorific for する-verbs: 勉強する→ご勉強なさる, 紹介する→ご紹介なさる, 料理する→お料理なさる",
-     "example": {
-      "jp": "にほんごをごべんきょうなさいますか。",
-      "en": "Do you study Japanese? (honorific)",
-      "kana": null,
-      "ruby": []
+     "formation": "友だちを家に招待する → 友(とも)だちを家(うち)に招待(しょうたい)しました。 | (person) を (event/place) に招待する",
+     "form": {
+      "base": "友だちを家に招待する",
+      "kanji": "友だちを家に招待しました",
+      "kana": "ともだちをうちにしょうたいしました"
      },
-     "formation": null,
-     "form": null,
-     "extra": false
-    },
-    {
-     "pattern": "美化語: お／ご prefix",
-     "meaning": "Polite beautifying prefix on nouns: お名前, ご家族, お茶",
-     "example": {
-      "jp": "おなまえはなんですか。",
-      "en": "What is your name? (polite)",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": false
-    },
-    {
-     "pattern": "二重敬語 (over-honorifics)",
-     "meaning": "Avoid stacking honorifics: おっしゃられる ✕, お召し上がりになる △",
-     "example": {
-      "jp": "おっしゃいます。",
-      "en": "Say it as おっしゃいます, not おっしゃられます.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": false
-    },
-    {
-     "pattern": "ウチ／ソト (in-group / out-group)",
-     "meaning": "Honorifics for others' actions; humble forms for your own and your family's",
-     "example": {
-      "jp": "しゃちょうがおっしゃいました。／はい、もうしました。",
-      "en": "The president said (honorific). / Yes, I said (humble).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
      "extra": false
     }
    ],
@@ -23200,590 +23789,9 @@
     {
      "id": "v19-001",
      "lesson": 19,
-     "japanese": "ぶちょう",
-     "reading": "buchou",
-     "english": "department manager",
-     "type": "noun",
-     "kanji": "部長",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-002",
-     "lesson": 19,
-     "japanese": "しゃちょう",
-     "reading": "shachou",
-     "english": "company president",
-     "type": "noun",
-     "kanji": "社長",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-003",
-     "lesson": 19,
-     "japanese": "おっしゃる",
-     "reading": "ossharu",
-     "english": "to say (honorific)",
-     "type": "verb-hon",
-     "kanji": null,
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-004",
-     "lesson": 19,
-     "japanese": "ごらんになる",
-     "reading": "goran ni naru",
-     "english": "to see/look (honorific)",
-     "type": "verb-hon",
-     "kanji": "ご覧になる",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-005",
-     "lesson": 19,
-     "japanese": "めしあがる",
-     "reading": "meshiagaru",
-     "english": "to eat/drink (honorific)",
-     "type": "verb-hon",
-     "kanji": "召し上がる",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-006",
-     "lesson": 19,
-     "japanese": "もうす",
-     "reading": "mousu",
-     "english": "to say (humble)",
-     "type": "verb-hum",
-     "kanji": "申す",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-007",
-     "lesson": 19,
-     "japanese": "いたす",
-     "reading": "itasu",
-     "english": "to do (humble)",
-     "type": "verb-hum",
-     "kanji": "致す",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-008",
-     "lesson": 19,
-     "japanese": "まいる",
-     "reading": "mairu",
-     "english": "to go/come (humble)",
-     "type": "verb-hum",
-     "kanji": "参る",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-009",
-     "lesson": 19,
-     "japanese": "はいけんする",
-     "reading": "haikensuru",
-     "english": "to see/look (humble)",
-     "type": "verb-hum",
-     "kanji": "拝見する",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-010",
-     "lesson": 19,
-     "japanese": "めいし",
-     "reading": "meishi",
-     "english": "business card",
-     "type": "noun",
-     "kanji": "名刺",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-011",
-     "lesson": 19,
-     "japanese": "しょうかいする",
-     "reading": "shoukaisuru",
-     "english": "to introduce",
-     "type": "verb",
-     "kanji": "紹介する",
-     "extra": false,
-     "keigo": "ご紹介なさる",
-     "keigoKana": "ごしょうかいなさる",
-     "keigoMasu": "ご紹介なさいます",
-     "keigoAlt": [
-      "紹介なさる",
-      "しょうかいなさる",
-      "紹介なさいます",
-      "ご紹介になる",
-      "ごしょうかいになる",
-      "ご紹介になります"
-     ]
-    },
-    {
-     "id": "v19-012",
-     "lesson": 19,
-     "japanese": "かいしゃ",
-     "reading": "kaisha",
-     "english": "company",
-     "type": "noun",
-     "kanji": "会社",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-013",
-     "lesson": 19,
-     "japanese": "やくしょく",
-     "reading": "yakushoku",
-     "english": "position; post",
-     "type": "noun",
-     "kanji": "役職",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-014",
-     "lesson": 19,
-     "japanese": "しゃいん",
-     "reading": "shain",
-     "english": "company employee",
-     "type": "noun",
-     "kanji": "社員",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-015",
-     "lesson": 19,
-     "japanese": "じょうし",
-     "reading": "joushi",
-     "english": "boss; superior",
-     "type": "noun",
-     "kanji": "上司",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-016",
-     "lesson": 19,
-     "japanese": "どうりょう",
-     "reading": "douryou",
-     "english": "colleague",
-     "type": "noun",
-     "kanji": "同僚",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-017",
-     "lesson": 19,
-     "japanese": "おきゃくさま",
-     "reading": "okyakusama",
-     "english": "customer (honorific)",
-     "type": "noun",
-     "kanji": "お客様",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-018",
-     "lesson": 19,
-     "japanese": "あいさつする",
-     "reading": "aisatsusuru",
-     "english": "to greet",
-     "type": "verb",
-     "kanji": "挨拶する",
-     "extra": false,
-     "keigo": "ご挨拶なさる",
-     "keigoKana": "ごあいさつなさる",
-     "keigoMasu": "ご挨拶なさいます",
-     "keigoAlt": [
-      "挨拶なさる",
-      "あいさつなさる",
-      "挨拶なさいます",
-      "ご挨拶になる",
-      "ごあいさつになる",
-      "ご挨拶になります"
-     ]
-    },
-    {
-     "id": "v19-019",
-     "lesson": 19,
-     "japanese": "ほうこくする",
-     "reading": "houkokusuru",
-     "english": "to report",
-     "type": "verb",
-     "kanji": "報告する",
-     "extra": false,
-     "keigo": "ご報告なさる",
-     "keigoKana": "ごほうこくなさる",
-     "keigoMasu": "ご報告なさいます",
-     "keigoAlt": [
-      "報告なさる",
-      "ほうこくなさる",
-      "報告なさいます",
-      "ご報告になる",
-      "ごほうこくになる",
-      "ご報告になります"
-     ]
-    },
-    {
-     "id": "v19-020",
-     "lesson": 19,
-     "japanese": "しつれいする",
-     "reading": "shitsureisuru",
-     "english": "to excuse oneself; be rude",
-     "type": "verb",
-     "kanji": "失礼する",
-     "extra": false,
-     "keigo": "失礼なさる",
-     "keigoKana": "しつれいなさる",
-     "keigoMasu": "失礼なさいます",
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-021",
-     "lesson": 19,
-     "japanese": "うかがう",
-     "reading": "ukagau (ukagaimasu)",
-     "english": "to visit (humble)",
-     "type": "verb-hum",
-     "kanji": "伺う",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-022",
-     "lesson": 19,
-     "japanese": "おめにかかる",
-     "reading": "omenikakaru",
-     "english": "to meet (honorific)",
-     "type": "expression",
-     "kanji": "お目にかかる",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-023",
-     "lesson": 19,
-     "japanese": "ぞんじる",
-     "reading": "zonjiru",
-     "english": "to know (humble)",
-     "type": "verb-hum",
-     "kanji": "存じる",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-024",
-     "lesson": 19,
-     "japanese": "ごぞんじですか",
-     "reading": "gozonjidesuka",
-     "english": "do you know? (honorific)",
-     "type": "expression",
-     "kanji": "ご存じですか",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-025",
-     "lesson": 19,
-     "japanese": "いらっしゃる",
-     "reading": "irassharu",
-     "english": "to be; go; come (honorific)",
-     "type": "verb-hon",
-     "kanji": null,
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-026",
-     "lesson": 19,
-     "japanese": "なさる",
-     "reading": "nasaru",
-     "english": "to do (honorific)",
-     "type": "verb-hon",
-     "kanji": null,
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-027",
-     "lesson": 19,
-     "japanese": "くださる",
-     "reading": "kudasaru",
-     "english": "to give (honorific)",
-     "type": "verb-hon",
-     "kanji": "下さる",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-028",
-     "lesson": 19,
-     "japanese": "いただく",
-     "reading": "itadaku (itadakimasu)",
-     "english": "to receive (humble)",
-     "type": "verb-hum",
-     "kanji": "頂く",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-029",
-     "lesson": 19,
-     "japanese": "さしあげる",
-     "reading": "sashiageru (sashiagemasu)",
-     "english": "to give (humble)",
-     "type": "verb-hum",
-     "kanji": "差し上げる",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-030",
-     "lesson": 19,
-     "japanese": "よろしくおねがいします",
-     "reading": "yoroshikuonegaishimasu",
-     "english": "please treat me well",
-     "type": "expression",
-     "kanji": "よろしくお願いします",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-031",
-     "lesson": 19,
-     "japanese": "しょくば",
-     "reading": "shokuba",
-     "english": "workplace",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-032",
-     "lesson": 19,
-     "japanese": "てんしょく",
-     "reading": "tenshoku",
-     "english": "job change",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-033",
-     "lesson": 19,
-     "japanese": "しゅっしゃ",
-     "reading": "shussha",
-     "english": "commuting to work",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-034",
-     "lesson": 19,
-     "japanese": "かいぎ",
-     "reading": "kaigi",
-     "english": "meeting",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-035",
-     "lesson": 19,
-     "japanese": "プレゼン",
-     "reading": "purezen",
-     "english": "presentation",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-036",
-     "lesson": 19,
-     "japanese": "スーツ",
-     "reading": "suutsu",
-     "english": "suit",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-037",
-     "lesson": 19,
-     "japanese": "ネクタイ",
-     "reading": "nekutai",
-     "english": "necktie",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-038",
-     "lesson": 19,
-     "japanese": "めいしこうかん",
-     "reading": "meishikoukan",
-     "english": "exchanging business cards",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-039",
-     "lesson": 19,
-     "japanese": "しんいり",
-     "reading": "shiniri",
-     "english": "new employee",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-040",
-     "lesson": 19,
-     "japanese": "けんしゅうかい",
-     "reading": "kenshuukai",
-     "english": "training session",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v19-041",
-     "lesson": 19,
      "japanese": "おくさま",
      "reading": "okusama",
-     "english": "(someone's) wife (polite)",
+     "english": "(your/someone's) wife (polite)",
      "type": "noun",
      "kanji": "奥様",
      "extra": false,
@@ -23793,11 +23801,11 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-042",
+     "id": "v19-002",
      "lesson": 19,
      "japanese": "おこさん",
      "reading": "okosan",
-     "english": "(someone's) child (polite)",
+     "english": "(your/someone's) child (polite)",
      "type": "noun",
      "kanji": "お子さん",
      "extra": false,
@@ -23807,7 +23815,7 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-043",
+     "id": "v19-003",
      "lesson": 19,
      "japanese": "ちゅうがくせい",
      "reading": "chuugakusei",
@@ -23821,10 +23829,24 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-044",
+     "id": "v19-004",
+     "lesson": 19,
+     "japanese": "ぶちょう",
+     "reading": "buchou",
+     "english": "department manager",
+     "type": "noun",
+     "kanji": "部長",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-005",
      "lesson": 19,
      "japanese": "しゅっちょう",
-     "reading": "shucchou",
+     "reading": "shutchou",
      "english": "business trip",
      "type": "noun",
      "kanji": "出張",
@@ -23835,7 +23857,7 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-045",
+     "id": "v19-006",
      "lesson": 19,
      "japanese": "けいご",
      "reading": "keigo",
@@ -23849,7 +23871,7 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-046",
+     "id": "v19-007",
      "lesson": 19,
      "japanese": "こちら",
      "reading": "kochira",
@@ -23863,7 +23885,21 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-047",
+     "id": "v19-008",
+     "lesson": 19,
+     "japanese": "どちら",
+     "reading": "dochira",
+     "english": "where (polite)",
+     "type": "noun",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-009",
      "lesson": 19,
      "japanese": "おれい",
      "reading": "orei",
@@ -23877,7 +23913,7 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-048",
+     "id": "v19-010",
      "lesson": 19,
      "japanese": "しゅるい",
      "reading": "shurui",
@@ -23891,7 +23927,7 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-049",
+     "id": "v19-011",
      "lesson": 19,
      "japanese": "はなし",
      "reading": "hanashi",
@@ -23905,7 +23941,21 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-050",
+     "id": "v19-012",
+     "lesson": 19,
+     "japanese": "なやみ",
+     "reading": "nayami",
+     "english": "worry",
+     "type": "noun",
+     "kanji": "悩み",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-013",
      "lesson": 19,
      "japanese": "まちがい",
      "reading": "machigai",
@@ -23919,7 +23969,7 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-051",
+     "id": "v19-014",
      "lesson": 19,
      "japanese": "せいかく",
      "reading": "seikaku",
@@ -23933,7 +23983,7 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-052",
+     "id": "v19-015",
      "lesson": 19,
      "japanese": "なまけもの",
      "reading": "namakemono",
@@ -23947,7 +23997,7 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-053",
+     "id": "v19-016",
      "lesson": 19,
      "japanese": "はずかしがりや",
      "reading": "hazukashigariya",
@@ -23961,11 +24011,11 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-054",
+     "id": "v19-017",
      "lesson": 19,
      "japanese": "なかがいい",
      "reading": "nakagaii",
-     "english": "on good terms; to get along well",
+     "english": "be on good/close terms; to get along well",
      "type": "adj-i",
      "kanji": "仲がいい",
      "extra": false,
@@ -23975,12 +24025,166 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-055",
+     "id": "v19-018",
+     "lesson": 19,
+     "japanese": "まじめ",
+     "reading": "majime",
+     "english": "serious; sober; diligent",
+     "type": "adj-na",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-019",
+     "lesson": 19,
+     "japanese": "いらっしゃる",
+     "reading": "irassharu",
+     "english": "honorific expression for いく くる and いる",
+     "type": "verb-u",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-020",
+     "lesson": 19,
+     "japanese": "めしあがる",
+     "reading": "meshiagaru",
+     "english": "honorific expression for たべる and のむ",
+     "type": "verb-u",
+     "kanji": "召し上がる",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-021",
+     "lesson": 19,
+     "japanese": "くださる",
+     "reading": "kudasaru",
+     "english": "honorific expression for くれる",
+     "type": "verb-u",
+     "kanji": "下さる",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-022",
+     "lesson": 19,
+     "japanese": "なさる",
+     "reading": "nasaru",
+     "english": "honorific expression for する",
+     "type": "verb-u",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-023",
+     "lesson": 19,
+     "japanese": "おやすみになる",
+     "reading": "oyasumininaru",
+     "english": "honorific expression for ねる",
+     "type": "verb-u",
+     "kanji": "お休みになる",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-024",
+     "lesson": 19,
+     "japanese": "ごらんになる",
+     "reading": "goranninaru",
+     "english": "honorific expression for みる",
+     "type": "verb-u",
+     "kanji": "ご覧になる",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-025",
+     "lesson": 19,
+     "japanese": "おっしゃる",
+     "reading": "ossharu",
+     "english": "honorific expression for いう",
+     "type": "verb-u",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-026",
+     "lesson": 19,
+     "japanese": "〜ていらっしゃる",
+     "reading": "~teirassharu",
+     "english": "honorific expression for 〜ている",
+     "type": "verb-u",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-027",
+     "lesson": 19,
+     "japanese": "おくる",
+     "reading": "okuru",
+     "english": "to walk/drive (someone)",
+     "type": "verb-u",
+     "kanji": "送る",
+     "extra": false,
+     "keigo": "お送りになる",
+     "keigoKana": "おおくりになる",
+     "keigoMasu": "お送りになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-028",
+     "lesson": 19,
+     "japanese": "おこる",
+     "reading": "okoru",
+     "english": "to get angry",
+     "type": "verb-u",
+     "kanji": "怒る",
+     "extra": false,
+     "keigo": "お怒りになる",
+     "keigoKana": "おおこりになる",
+     "keigoMasu": "お怒りになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-029",
      "lesson": 19,
      "japanese": "きまる",
-     "reading": "kimaru (kimarimasu)",
+     "reading": "kimaru",
      "english": "to be decided",
-     "type": "verb-intr",
+     "type": "verb-u",
      "kanji": "決まる",
      "extra": false,
      "keigo": "お決まりになる",
@@ -23989,10 +24193,10 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-056",
+     "id": "v19-030",
      "lesson": 19,
      "japanese": "しりあう",
-     "reading": "shiriau (shiriaimasu)",
+     "reading": "shiriau",
      "english": "to get acquainted with",
      "type": "verb-u",
      "kanji": "知り合う",
@@ -24003,11 +24207,11 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-057",
+     "id": "v19-031",
      "lesson": 19,
      "japanese": "よぶ",
-     "reading": "yobu (yobimasu)",
-     "english": "to call (someone's name); to invite",
+     "reading": "yobu",
+     "english": "to call (one's name); to invite",
      "type": "verb-u",
      "kanji": "呼ぶ",
      "extra": false,
@@ -24017,10 +24221,10 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-058",
+     "id": "v19-032",
      "lesson": 19,
      "japanese": "ひっこす",
-     "reading": "hikkosu (hikkoshimasu)",
+     "reading": "hikkosu",
      "english": "to move (to another place to live)",
      "type": "verb-u",
      "kanji": "引っ越す",
@@ -24031,10 +24235,10 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-059",
+     "id": "v19-033",
      "lesson": 19,
      "japanese": "よる",
-     "reading": "yoru (yorimasu)",
+     "reading": "yoru",
      "english": "to stop by",
      "type": "verb-u",
      "kanji": "寄る",
@@ -24045,10 +24249,10 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-060",
+     "id": "v19-034",
      "lesson": 19,
      "japanese": "おくれる",
-     "reading": "okureru (okuremasu)",
+     "reading": "okureru",
      "english": "to become late",
      "type": "verb-ru",
      "kanji": "遅れる",
@@ -24059,10 +24263,10 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-061",
+     "id": "v19-035",
      "lesson": 19,
      "japanese": "かける",
-     "reading": "kakeru (kakemasu)",
+     "reading": "kakeru",
      "english": "to sit down",
      "type": "verb-ru",
      "kanji": null,
@@ -24073,11 +24277,11 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-062",
+     "id": "v19-036",
      "lesson": 19,
      "japanese": "もてる",
-     "reading": "moteru (motemasu)",
-     "english": "to be popular (romantically)",
+     "reading": "moteru",
+     "english": "to be popular (in terms of romantic interest)",
      "type": "verb-ru",
      "kanji": null,
      "extra": false,
@@ -24087,12 +24291,26 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-063",
+     "id": "v19-037",
+     "lesson": 19,
+     "japanese": "はれる",
+     "reading": "hareru",
+     "english": "to become sunny",
+     "type": "verb-ru",
+     "kanji": "晴れる",
+     "extra": false,
+     "keigo": "お晴れになる",
+     "keigoKana": "おはれになる",
+     "keigoMasu": "お晴れになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-038",
      "lesson": 19,
      "japanese": "ごちそうする",
      "reading": "gochisousuru",
      "english": "to treat/invite (someone) to a meal",
-     "type": "verb",
+     "type": "verb-irr",
      "kanji": null,
      "extra": false,
      "keigo": "ご馳走なさる",
@@ -24105,12 +24323,12 @@
      ]
     },
     {
-     "id": "v19-064",
+     "id": "v19-039",
      "lesson": 19,
      "japanese": "えんりょする",
      "reading": "enryosuru",
-     "english": "to hold back; to refrain from",
-     "type": "verb",
+     "english": "to hold back for the time being; to refrain from",
+     "type": "verb-irr",
      "kanji": "遠慮する",
      "extra": false,
      "keigo": "ご遠慮なさる",
@@ -24126,12 +24344,12 @@
      ]
     },
     {
-     "id": "v19-065",
+     "id": "v19-040",
      "lesson": 19,
      "japanese": "しょうたいする",
      "reading": "shoutaisuru",
-     "english": "to invite someone (to an event)",
-     "type": "verb",
+     "english": "to invite someone (to an event/a place)",
+     "type": "verb-irr",
      "kanji": "招待する",
      "extra": false,
      "keigo": "ご招待なさる",
@@ -24147,12 +24365,12 @@
      ]
     },
     {
-     "id": "v19-066",
+     "id": "v19-041",
      "lesson": 19,
      "japanese": "はなしをする",
      "reading": "hanashiosuru",
      "english": "to have a talk",
-     "type": "verb",
+     "type": "verb-irr",
      "kanji": "話をする",
      "extra": false,
      "keigo": "お話しになる",
@@ -24161,12 +24379,12 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-067",
+     "id": "v19-042",
      "lesson": 19,
      "japanese": "おととい",
      "reading": "ototoi",
      "english": "the day before yesterday",
-     "type": "time",
+     "type": "noun",
      "kanji": null,
      "extra": false,
      "keigo": null,
@@ -24175,7 +24393,21 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-068",
+     "id": "v19-043",
+     "lesson": 19,
+     "japanese": "まいあさ",
+     "reading": "maiasa",
+     "english": "every morning",
+     "type": "noun",
+     "kanji": "毎朝",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-044",
      "lesson": 19,
      "japanese": "それで",
      "reading": "sorede",
@@ -24189,11 +24421,11 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-069",
+     "id": "v19-045",
      "lesson": 19,
      "japanese": "なぜ",
      "reading": "naze",
-     "english": "why (= どうして)",
+     "english": "why (=どうして)",
      "type": "question",
      "kanji": null,
      "extra": false,
@@ -24203,7 +24435,7 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-070",
+     "id": "v19-046",
      "lesson": 19,
      "japanese": "ほんとうは",
      "reading": "hontouha",
@@ -24217,7 +24449,7 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-071",
+     "id": "v19-047",
      "lesson": 19,
      "japanese": "まだ",
      "reading": "mada",
@@ -24231,11 +24463,25 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-072",
+     "id": "v19-048",
+     "lesson": 19,
+     "japanese": "しょうしょう",
+     "reading": "shoushou",
+     "english": "a few seconds",
+     "type": "adverb",
+     "kanji": "少々",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v19-049",
      "lesson": 19,
      "japanese": "〜めいさま",
      "reading": "~meisama",
-     "english": "party of ... people",
+     "english": "party of... people",
      "type": "suffix",
      "kanji": "〜名様",
      "extra": false,
@@ -24245,7 +24491,7 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-073",
+     "id": "v19-050",
      "lesson": 19,
      "japanese": "ようこそ",
      "reading": "youkoso",
@@ -24259,11 +24505,11 @@
      "keigoAlt": []
     },
     {
-     "id": "v19-074",
+     "id": "v19-051",
      "lesson": 19,
      "japanese": "よろしくおつたえください",
      "reading": "yoroshikuotsutaekudasai",
-     "english": "Please give my best regards (to...)",
+     "english": "Please give my best regards (to...).",
      "type": "expression",
      "kanji": "よろしくお伝えください",
      "extra": false,
@@ -24289,14 +24535,14 @@
     },
     {
      "kind": "multiple-choice",
-     "question": "Humble form of 'いく'?",
+     "question": "Honorific of 'いく'?",
      "options": [
       "いらっしゃる",
-      "まいる",
-      "おいでになる",
-      "めしあがる"
+      "いく",
+      "くる",
+      "ある"
      ],
-     "correct": 1,
+     "correct": 0,
      "answer": null,
      "acceptAlso": []
     },
@@ -24318,10 +24564,10 @@
     },
     {
      "kind": "translation",
-     "question": "Translate: I will call tomorrow. (humble)",
+     "question": "Translate: I'm glad that I studied Japanese.",
      "options": null,
      "correct": null,
-     "answer": "あしたおでんわいたします",
+     "answer": "にほんごをべんきょうしてよかったです",
      "acceptAlso": [
       "明日お電話いたします"
      ]
