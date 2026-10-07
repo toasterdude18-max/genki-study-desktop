@@ -26,13 +26,17 @@ $mp = Join-Path $root "app\models.py"
 Write-Host "=== 2/5 rebuild onedir bundle ==="
 Remove-Item (Join-Path $root "release") -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Path (Join-Path $root "release") | Out-Null
+$eap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 python -m PyInstaller --noconfirm --onedir --windowed --name "Genki Study" `
     --icon (Join-Path $root "assets\genki.ico") --collect-all pyttsx3 --collect-all comtypes `
     --distpath (Join-Path $root "release") `
     --workpath (Join-Path $root "build") `
     --specpath (Join-Path $root "build") `
-    app\main.py
-if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
+    app\main.py 2>&1 | ForEach-Object { Write-Host $_ }
+$pyExit = $LASTEXITCODE
+$ErrorActionPreference = $eap
+if ($pyExit -ne 0) { throw "PyInstaller failed" }
 
 Write-Host "=== 3/5 bundle content data ==="
 New-Item -ItemType Directory -Force -Path (Join-Path $root "release\Genki Study\data") | Out-Null
@@ -40,8 +44,12 @@ Copy-Item (Join-Path $root "data\genki-data.json") `
           (Join-Path $root "release\Genki Study\data\genki-data.json") -Force
 
 Write-Host "=== 4/5 compile installer ==="
-& $iscc "/DMyAppVersion=$Version" (Join-Path $root "installer\genki_study.iss")
-if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+$eap2 = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+& $iscc "/DMyAppVersion=$Version" (Join-Path $root "installer\genki_study.iss") 2>&1 | ForEach-Object { Write-Host $_ }
+$isccExit = $LASTEXITCODE
+$ErrorActionPreference = $eap2
+if ($isccExit -ne 0) { throw "Inno Setup failed" }
 
 $setup = Join-Path $root "release\Genki-Study-Setup-v$Version.exe"
 if (-not (Test-Path $setup)) { throw "Installer not found at $setup" }
