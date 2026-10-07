@@ -13168,7 +13168,7 @@
      "id": "v13-015",
      "lesson": 13,
      "japanese": "カレー",
-     "reading": "kare",
+     "reading": "karee",
      "english": "curry",
      "type": "noun",
      "kanji": null,
@@ -13210,7 +13210,7 @@
      "id": "v13-018",
      "lesson": 13,
      "japanese": "セーター",
-     "reading": "seta",
+     "reading": "seetaa",
      "english": "sweater",
      "type": "noun",
      "kanji": null,
@@ -13364,7 +13364,7 @@
      "id": "v13-029",
      "lesson": 13,
      "japanese": "アパート",
-     "reading": "apato",
+     "reading": "apaato",
      "english": "apartment; smaller apartment building",
      "type": "noun",
      "kanji": null,
@@ -13989,405 +13989,769 @@
    "tips": "あげる = give to someone outside your group. くれる = someone gives to you/your group. もらう = receive from someone.",
    "grammar": [
     {
-     "pattern": "〜ほしい",
-     "meaning": "Want (something)",
+     "pattern": "ほしい",
+     "meaning": "ほしい means \"(I) want (something).\"",
      "example": {
-      "jp": "くるまがほしいです。",
-      "en": "I want a car.",
-      "kana": null,
-      "ruby": []
+      "jp": "いい成績が欲しいです。",
+      "en": "I want a good grade.",
+      "kana": "いいせいせきがほしいです。",
+      "ruby": [
+       [
+        "い",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "成績",
+        "せいせき"
+       ],
+       [
+        "が",
+        null
+       ],
+       [
+        "欲",
+        "ほ"
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "で",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "ほしい → 欲(ほ)しいです。 | (私は) X がほしい",
+     "form": {
+      "base": "ほしい",
+      "kanji": "欲しいです",
+      "kana": "ほしいです"
+     },
      "extra": false
     },
     {
      "pattern": "〜かもしれません",
-     "meaning": "Might; perhaps",
+     "meaning": "かもしれません means that something is a \"possibility.\" You can use it when you think that something may be the case.",
      "example": {
-      "jp": "あしたはあめかもしれません。",
-      "en": "It might rain tomorrow.",
-      "kana": null,
-      "ruby": []
+      "jp": "あしたは雨が降るかもしれません。",
+      "en": "It may rain tomorrow.",
+      "kana": "あしたはあめがふるかもしれません。",
+      "ruby": [
+       [
+        "あ",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "雨",
+        "あめ"
+       ],
+       [
+        "が",
+        null
+       ],
+       [
+        "降",
+        "ふ"
+       ],
+       [
+        "る",
+        null
+       ],
+       [
+        "か",
+        null
+       ],
+       [
+        "も",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "れ",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "せ",
+        null
+       ],
+       [
+        "ん",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "ふる → 降(ふ)るかもしれません。 | short form + かもしれません",
+     "form": {
+      "base": "ふる",
+      "kanji": "降るかもしれません",
+      "kana": "ふるかもしれません"
+     },
      "extra": false
     },
     {
      "pattern": "あげる / くれる / もらう",
-     "meaning": "Give (out/in) / Receive",
+     "meaning": "Japanese has two verbs for giving: くれる and あげる. Transactions that are described with the verb くれる can also be described in terms of \"receiving\" or もらう.",
      "example": {
-      "jp": "ともだちにプレゼントをあげました。",
-      "en": "I gave a present to my friend.",
-      "kana": null,
-      "ruby": []
+      "jp": "私はその女の人に花をあげます。",
+      "en": "I will give the woman flowers.",
+      "kana": "わたしはそのおんなのひとにはなをあげます。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "そ",
+        null
+       ],
+       [
+        "の",
+        null
+       ],
+       [
+        "女",
+        "おんな"
+       ],
+       [
+        "の",
+        null
+       ],
+       [
+        "人",
+        "ひと"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "花",
+        "はな"
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "あ",
+        null
+       ],
+       [
+        "げ",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "あげる → あげます。 | (giver) は/が (recipient) に あげる/くれる / (recipient) は/が (giver) に/から もらう",
+     "form": {
+      "base": "あげる",
+      "kanji": "あげます",
+      "kana": "あげます"
+     },
      "extra": false
     },
     {
      "pattern": "〜たらどうですか",
-     "meaning": "How about doing ~?",
+     "meaning": "たらどうですか after a verb conveys advice or recommendation.",
      "example": {
-      "jp": "やすんだらどうですか。",
-      "en": "How about taking a rest?",
-      "kana": null,
-      "ruby": []
+      "jp": "薬を飲んだらどうですか。",
+      "en": "How about taking some medicine?",
+      "kana": "くすりをのんだらどうですか。",
+      "ruby": [
+       [
+        "薬",
+        "くすり"
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "飲",
+        "の"
+       ],
+       [
+        "ん",
+        null
+       ],
+       [
+        "だ",
+        null
+       ],
+       [
+        "ら",
+        null
+       ],
+       [
+        "ど",
+        null
+       ],
+       [
+        "う",
+        null
+       ],
+       [
+        "で",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "か",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "のむ → 飲(の)んだらどうですか。 | verb (short, past) + らどうですか",
+     "form": {
+      "base": "のむ",
+      "kanji": "飲んだらどうですか",
+      "kana": "のんだらどうですか"
+     },
      "extra": false
     },
     {
-     "pattern": "〜てもらえますか",
-     "meaning": "Could you do ~ for me? (polite request)",
+     "pattern": "Number + も / Number + しか + Negative",
+     "meaning": "You can add も to the number word when you want to say \"as many as.\" You can add しか to the number word, and turn the predicate into the negative when you want to say \"as few as\" or \"only.\"",
      "example": {
-      "jp": "おしえてもらえますか。",
-      "en": "Could you tell me?",
-      "kana": null,
-      "ruby": []
+      "jp": "私の母は猫を三匹も飼っています。",
+      "en": "My mother owns three, count them, three cats.",
+      "kana": "わたしのはははねこをさんびきもかっています。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "の",
+        null
+       ],
+       [
+        "母",
+        "はは"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "猫",
+        "ねこ"
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "三匹",
+        "さんびき"
+       ],
+       [
+        "も",
+        null
+       ],
+       [
+        "飼",
+        "か"
+       ],
+       [
+        "っ",
+        null
+       ],
+       [
+        "て",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "さんびき → 三匹(さんびき)も飼(か)っています。 | number + も / number + しかない",
+     "form": {
+      "base": "さんびき",
+      "kanji": "三匹も飼っています",
+      "kana": "さんびきもかっています"
+     },
      "extra": false
     },
     {
-     "pattern": "〜んですが",
-     "meaning": "Sentence prelude before a request",
+     "pattern": "〜が似合う",
+     "meaning": "似合う (to look good on somebody) takes が for the thing that suits the person: (person) に (thing) が似合う.",
      "example": {
-      "jp": "ちかくのえきにいきたいんですが…。",
-      "en": "I'd like to go to the nearest station…",
-      "kana": null,
-      "ruby": []
+      "jp": "そのシャツはあなたによく似合いますよ。",
+      "en": "That shirt looks really good on you.",
+      "kana": "そのシャツはあなたによくにあいますよ。",
+      "ruby": [
+       [
+        "そ",
+        null
+       ],
+       [
+        "の",
+        null
+       ],
+       [
+        "シ",
+        null
+       ],
+       [
+        "ャ",
+        null
+       ],
+       [
+        "ツ",
+        null
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "あ",
+        null
+       ],
+       [
+        "な",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "よ",
+        null
+       ],
+       [
+        "く",
+        null
+       ],
+       [
+        "似合",
+        "にあ"
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "よ",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
+     "formation": "シャツが似合う → シャツが似合(にあ)います。 | (person) に (thing) が似合う",
+     "form": {
+      "base": "シャツが似合う",
+      "kanji": "シャツが似合います",
+      "kana": "シャツがにあいます"
+     },
      "extra": false
     },
     {
-     "pattern": "あげる → あげます",
-     "meaning": "Polite present/future of \"to give\"",
+     "pattern": "〜をあきらめる",
+     "meaning": "あきらめる (to give up) takes を for the goal or dream you give up on.",
      "example": {
-      "jp": "あげます。",
-      "en": "to give (polite).",
-      "kana": null,
-      "ruby": []
+      "jp": "彼は夢をあきらめました。",
+      "en": "He gave up his dream.",
+      "kana": "かれはゆめをあきらめました。",
+      "ruby": [
+       [
+        "彼",
+        "かれ"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "夢",
+        "ゆめ"
+       ],
+       [
+        "を",
+        null
+       ],
+       [
+        "あ",
+        null
+       ],
+       [
+        "き",
+        null
+       ],
+       [
+        "ら",
+        null
+       ],
+       [
+        "め",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "formation": "夢をあきらめる → 夢(ゆめ)をあきらめます。 | (goal) をあきらめる",
+     "form": {
+      "base": "夢をあきらめる",
+      "kanji": "夢をあきらめます",
+      "kana": "ゆめをあきらめます"
+     },
+     "extra": false
     },
     {
-     "pattern": "あげる → あげません",
-     "meaning": "Polite negative of \"to give\"",
+     "pattern": "〜ができる",
+     "meaning": "できる (to be able to do) takes が for the activity you can do: (activity) ができる.",
      "example": {
-      "jp": "あげません。",
-      "en": "not to give (polite).",
-      "kana": null,
-      "ruby": []
+      "jp": "私は料理ができます。",
+      "en": "I can cook.",
+      "kana": "わたしはりょうりができます。",
+      "ruby": [
+       [
+        "私",
+        "わたし"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "料理",
+        "りょうり"
+       ],
+       [
+        "が",
+        null
+       ],
+       [
+        "で",
+        null
+       ],
+       [
+        "き",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "す",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "formation": "料理ができる → 料理(りょうり)ができます。 | (activity) ができる",
+     "form": {
+      "base": "料理ができる",
+      "kanji": "料理ができます",
+      "kana": "りょうりができます"
+     },
+     "extra": false
     },
     {
-     "pattern": "あげる → あげました",
-     "meaning": "Polite past of \"to give\"",
+     "pattern": "〜に相談する",
+     "meaning": "相談する (to consult) takes に for the person you consult: (person) に相談する.",
      "example": {
-      "jp": "きのう あげました。",
-      "en": "to give (polite past).",
-      "kana": null,
-      "ruby": []
+      "jp": "先生に相談しました。",
+      "en": "I consulted my teacher.",
+      "kana": "せんせいにそうだんしました。",
+      "ruby": [
+       [
+        "先生",
+        "せんせい"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "相談",
+        "そうだん"
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "formation": "友だちに相談する → 友(とも)だちに相談(そうだん)します。 | (person) に相談する",
+     "form": {
+      "base": "友だちに相談する",
+      "kanji": "友だちに相談します",
+      "kana": "ともだちにそうだんします"
+     },
+     "extra": false
     },
     {
-     "pattern": "あげる → あげて (て-form)",
-     "meaning": "Te-form of \"to give\" — request: あげてください",
+     "pattern": "〜に注意する",
+     "meaning": "注意する (to watch out) takes に for the danger you watch out for: (danger) に注意する.",
      "example": {
-      "jp": "あげてください。",
-      "en": "Please to give.",
-      "kana": null,
-      "ruby": []
+      "jp": "車に注意してください。",
+      "en": "Watch out for cars.",
+      "kana": "くるまにちゅういしてください。",
+      "ruby": [
+       [
+        "車",
+        "くるま"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "注意",
+        "ちゅうい"
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "て",
+        null
+       ],
+       [
+        "く",
+        null
+       ],
+       [
+        "だ",
+        null
+       ],
+       [
+        "さ",
+        null
+       ],
+       [
+        "い",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "formation": "交通に注意する → 交通(こうつう)に注意(ちゅうい)します。 | (danger) に注意する",
+     "form": {
+      "base": "交通に注意する",
+      "kanji": "交通に注意します",
+      "kana": "こうつうにちゅういします"
+     },
+     "extra": false
     },
     {
-     "pattern": "くれる → くれます",
-     "meaning": "Polite present/future of \"to give (me)\"",
+     "pattern": "〜にプロポーズする",
+     "meaning": "プロポーズする (to propose marriage) takes に for the person you propose to: (person) にプロポーズする.",
      "example": {
-      "jp": "くれます。",
-      "en": "to give (me) (polite).",
-      "kana": null,
-      "ruby": []
+      "jp": "彼は彼女にプロポーズしました。",
+      "en": "He proposed to his girlfriend.",
+      "kana": "かれはかのじょにプロポーズしました。",
+      "ruby": [
+       [
+        "彼",
+        "かれ"
+       ],
+       [
+        "は",
+        null
+       ],
+       [
+        "彼女",
+        "かのじょ"
+       ],
+       [
+        "に",
+        null
+       ],
+       [
+        "プ",
+        null
+       ],
+       [
+        "ロ",
+        null
+       ],
+       [
+        "ポ",
+        null
+       ],
+       [
+        "ー",
+        null
+       ],
+       [
+        "ズ",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "ま",
+        null
+       ],
+       [
+        "し",
+        null
+       ],
+       [
+        "た",
+        null
+       ],
+       [
+        "。",
+        null
+       ]
+      ]
      },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "くれる → くれません",
-     "meaning": "Polite negative of \"to give (me)\"",
-     "example": {
-      "jp": "くれません。",
-      "en": "not to give (me) (polite).",
-      "kana": null,
-      "ruby": []
+     "formation": "彼女にプロポーズする → 彼女(かのじょ)にプロポーズします。 | (person) にプロポーズする",
+     "form": {
+      "base": "彼女にプロポーズする",
+      "kanji": "彼女にプロポーズします",
+      "kana": "かのじょにプロポーズします"
      },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "くれる → くれました",
-     "meaning": "Polite past of \"to give (me)\"",
-     "example": {
-      "jp": "きのう くれました。",
-      "en": "to give (me) (polite past).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "くれる → くれて (て-form)",
-     "meaning": "Te-form of \"to give (me)\" — request: くれてください",
-     "example": {
-      "jp": "くれてください。",
-      "en": "Please to give (me).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "もらう → もらいます",
-     "meaning": "Polite present/future of \"to receive\"",
-     "example": {
-      "jp": "もらいます。",
-      "en": "to receive (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "もらう → もらいません",
-     "meaning": "Polite negative of \"to receive\"",
-     "example": {
-      "jp": "もらいません。",
-      "en": "not to receive (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "もらう → もらいました",
-     "meaning": "Polite past of \"to receive\"",
-     "example": {
-      "jp": "きのう もらいました。",
-      "en": "to receive (polite past).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "もらう → もらって (て-form)",
-     "meaning": "Te-form of \"to receive\" — request: もらってください",
-     "example": {
-      "jp": "もらってください。",
-      "en": "Please to receive.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "かんがえる → かんがえます",
-     "meaning": "Polite present/future of \"to think; consider\"",
-     "example": {
-      "jp": "かんがえます。",
-      "en": "to think; consider (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "かんがえる → かんがえません",
-     "meaning": "Polite negative of \"to think; consider\"",
-     "example": {
-      "jp": "かんがえません。",
-      "en": "not to think; consider (polite).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "かんがえる → かんがえました",
-     "meaning": "Polite past of \"to think; consider\"",
-     "example": {
-      "jp": "きのう かんがえました。",
-      "en": "to think; consider (polite past).",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "かんがえる → かんがえて (て-form)",
-     "meaning": "Te-form of \"to think; consider\" — request: かんがえてください",
-     "example": {
-      "jp": "かんがえてください。",
-      "en": "Please to think; consider.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "ほしい → ほしいです",
-     "meaning": "Affirmative present of \"wanted\"",
-     "example": {
-      "jp": "ほしいです。",
-      "en": "It is wanted.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "ほしい → ほしくないです",
-     "meaning": "Negative of \"wanted\"",
-     "example": {
-      "jp": "ほしくないです。",
-      "en": "It is not wanted.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "ほしい → ほしかったです",
-     "meaning": "Past of \"wanted\"",
-     "example": {
-      "jp": "きのうはほしかったです。",
-      "en": "It was wanted yesterday.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "ほしい → ほしくて",
-     "meaning": "Te-form of \"wanted\" (connects)",
-     "example": {
-      "jp": "ほしくてきれいです。",
-      "en": "It is wanted and pretty.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "おかえし",
-     "meaning": "Return gift",
-     "example": {
-      "jp": "おかえしをかいました。",
-      "en": "I bought a return gift.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "きがつく",
-     "meaning": "To notice",
-     "example": {
-      "jp": "きもちにきがつきました。",
-      "en": "I noticed their feelings.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "きねんび",
-     "meaning": "Anniversary",
-     "example": {
-      "jp": "きねんびをおぼえています。",
-      "en": "I remember our anniversary.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
-    },
-    {
-     "pattern": "あいしてる",
-     "meaning": "I love you",
-     "example": {
-      "jp": "あいしてるよ。",
-      "en": "I love you.",
-      "kana": null,
-      "ruby": []
-     },
-     "formation": null,
-     "form": null,
-     "extra": true
+     "extra": false
     }
    ],
    "vocab": [
     {
      "id": "v14-001",
      "lesson": 14,
-     "japanese": "ほしい",
-     "reading": "hoshii",
-     "english": "wanted; desired",
-     "type": "adj-i",
-     "kanji": "欲しい",
+     "japanese": "おくさん",
+     "reading": "okusan",
+     "english": "(your/someone's) wife",
+     "type": "noun",
+     "kanji": "奥さん",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -14397,51 +14761,51 @@
     {
      "id": "v14-002",
      "lesson": 14,
-     "japanese": "あげる",
-     "reading": "ageru",
-     "english": "to give (to someone)",
-     "type": "verb",
-     "kanji": "上げる",
+     "japanese": "ごしゅじん",
+     "reading": "goshujin",
+     "english": "(your/someone's) husband",
+     "type": "noun",
+     "kanji": "ご主人",
      "extra": false,
-     "keigo": "お上げになる",
-     "keigoKana": "おあげになる",
-     "keigoMasu": "お上げになります",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v14-003",
      "lesson": 14,
-     "japanese": "くれる",
-     "reading": "kureru",
-     "english": "to give (to me)",
-     "type": "verb",
+     "japanese": "パートナー",
+     "reading": "paatonaa",
+     "english": "partner",
+     "type": "noun",
      "kanji": null,
      "extra": false,
-     "keigo": "くださる",
-     "keigoKana": "くださる",
-     "keigoMasu": "くださいます",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v14-004",
      "lesson": 14,
-     "japanese": "もらう",
-     "reading": "morau",
-     "english": "to receive",
-     "type": "verb",
+     "japanese": "おじさん",
+     "reading": "ojisan",
+     "english": "uncle; middle-aged man",
+     "type": "noun",
      "kanji": null,
      "extra": false,
-     "keigo": "おもらいになる",
-     "keigoKana": "おもらいになる",
-     "keigoMasu": "おもらいになります",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v14-005",
      "lesson": 14,
-     "japanese": "プレゼント",
-     "reading": "purezento",
-     "english": "present; gift",
+     "japanese": "おばさん",
+     "reading": "obasan",
+     "english": "aunt; middle-aged woman",
      "type": "noun",
      "kanji": null,
      "extra": false,
@@ -14452,6 +14816,48 @@
     },
     {
      "id": "v14-006",
+     "lesson": 14,
+     "japanese": "りょうしん",
+     "reading": "ryoushin",
+     "english": "parents",
+     "type": "noun",
+     "kanji": "両親",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-007",
+     "lesson": 14,
+     "japanese": "おおやさん",
+     "reading": "ooyasan",
+     "english": "landlord; landlady",
+     "type": "noun",
+     "kanji": "大家さん",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-008",
+     "lesson": 14,
+     "japanese": "みなさん",
+     "reading": "minasan",
+     "english": "everyone; all of you",
+     "type": "noun",
+     "kanji": "皆さん",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-009",
      "lesson": 14,
      "japanese": "チョコレート",
      "reading": "chokoreeto",
@@ -14465,11 +14871,11 @@
      "keigoAlt": []
     },
     {
-     "id": "v14-007",
+     "id": "v14-010",
      "lesson": 14,
-     "japanese": "バレンタインデー",
-     "reading": "barentaindee",
-     "english": "Valentine's Day",
+     "japanese": "みかん",
+     "reading": "mikan",
+     "english": "mandarin orange",
      "type": "noun",
      "kanji": null,
      "extra": false,
@@ -14479,55 +14885,13 @@
      "keigoAlt": []
     },
     {
-     "id": "v14-008",
-     "lesson": 14,
-     "japanese": "くるま",
-     "reading": "kuruma",
-     "english": "car",
-     "type": "noun",
-     "kanji": "車",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v14-009",
-     "lesson": 14,
-     "japanese": "たんじょうび",
-     "reading": "tanjoubi",
-     "english": "birthday",
-     "type": "noun",
-     "kanji": "誕生日",
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v14-010",
-     "lesson": 14,
-     "japanese": "かんがえる",
-     "reading": "kangaeru",
-     "english": "to think; consider",
-     "type": "verb",
-     "kanji": "考える",
-     "extra": false,
-     "keigo": "お考えになる",
-     "keigoKana": "おかんがえになる",
-     "keigoMasu": "お考えになります",
-     "keigoAlt": []
-    },
-    {
      "id": "v14-011",
      "lesson": 14,
-     "japanese": "けっこん",
-     "reading": "kekkon",
-     "english": "marriage",
+     "japanese": "トレーナー",
+     "reading": "toreenaa",
+     "english": "sweatshirt",
      "type": "noun",
-     "kanji": "結婚",
+     "kanji": null,
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -14537,9 +14901,9 @@
     {
      "id": "v14-012",
      "lesson": 14,
-     "japanese": "カード",
-     "reading": "kaado",
-     "english": "card",
+     "japanese": "シャツ",
+     "reading": "shatsu",
+     "english": "shirt",
      "type": "noun",
      "kanji": null,
      "extra": false,
@@ -14550,6 +14914,34 @@
     },
     {
      "id": "v14-013",
+     "lesson": 14,
+     "japanese": "ネクタイ",
+     "reading": "nekutai",
+     "english": "necktie",
+     "type": "noun",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-014",
+     "lesson": 14,
+     "japanese": "マフラー",
+     "reading": "mafuraa",
+     "english": "winter scarf",
+     "type": "noun",
+     "kanji": null,
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-015",
      "lesson": 14,
      "japanese": "ゆびわ",
      "reading": "yubiwa",
@@ -14563,41 +14955,13 @@
      "keigoAlt": []
     },
     {
-     "id": "v14-014",
-     "lesson": 14,
-     "japanese": "ネックレス",
-     "reading": "nekkuresu",
-     "english": "necklace",
-     "type": "noun",
-     "kanji": null,
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
-     "id": "v14-015",
-     "lesson": 14,
-     "japanese": "ケーキ",
-     "reading": "keeki",
-     "english": "cake",
-     "type": "noun",
-     "kanji": null,
-     "extra": false,
-     "keigo": null,
-     "keigoKana": null,
-     "keigoMasu": null,
-     "keigoAlt": []
-    },
-    {
      "id": "v14-016",
      "lesson": 14,
-     "japanese": "ワイン",
-     "reading": "wain",
-     "english": "wine",
+     "japanese": "えんぴつ",
+     "reading": "enpitsu",
+     "english": "pencil",
      "type": "noun",
-     "kanji": null,
+     "kanji": "鉛筆",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -14607,11 +14971,11 @@
     {
      "id": "v14-017",
      "lesson": 14,
-     "japanese": "きもち",
-     "reading": "kimochi",
-     "english": "feeling",
+     "japanese": "ぬいぐるみ",
+     "reading": "nuigurumi",
+     "english": "stuffed animal (e.g., teddy bear)",
      "type": "noun",
-     "kanji": "気持ち",
+     "kanji": null,
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -14621,11 +14985,11 @@
     {
      "id": "v14-018",
      "lesson": 14,
-     "japanese": "ありがとう",
-     "reading": "arigatou",
-     "english": "thank you",
-     "type": "greeting",
-     "kanji": null,
+     "japanese": "まんが",
+     "reading": "manga",
+     "english": "comic book",
+     "type": "noun",
+     "kanji": "漫画",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -14635,11 +14999,11 @@
     {
      "id": "v14-019",
      "lesson": 14,
-     "japanese": "どうぞ",
-     "reading": "douzo",
-     "english": "please; here you are",
-     "type": "expression",
-     "kanji": null,
+     "japanese": "けしょうひん",
+     "reading": "keshouhin",
+     "english": "cosmetics",
+     "type": "noun",
+     "kanji": "化粧品",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -14649,25 +15013,25 @@
     {
      "id": "v14-020",
      "lesson": 14,
-     "japanese": "おくる",
-     "reading": "okuru (okurimasu)",
-     "english": "to send; to give (a gift)",
-     "type": "verb-u",
-     "kanji": "送る",
+     "japanese": "ラジオ",
+     "reading": "rajio",
+     "english": "radio",
+     "type": "noun",
+     "kanji": null,
      "extra": false,
-     "keigo": "お送りになる",
-     "keigoKana": "おおくりになる",
-     "keigoMasu": "お送りになります",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v14-021",
      "lesson": 14,
-     "japanese": "ラッピング",
-     "reading": "rappingu",
-     "english": "gift wrapping",
+     "japanese": "おさら",
+     "reading": "osara",
+     "english": "plate; dish",
      "type": "noun",
-     "kanji": null,
+     "kanji": "お皿",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -14677,11 +15041,11 @@
     {
      "id": "v14-022",
      "lesson": 14,
-     "japanese": "サプライズ",
-     "reading": "sapuraizu",
-     "english": "surprise",
+     "japanese": "おかえし",
+     "reading": "okaeshi",
+     "english": "return (as a token of gratitude)",
      "type": "noun",
-     "kanji": null,
+     "kanji": "お返し",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -14691,24 +15055,24 @@
     {
      "id": "v14-023",
      "lesson": 14,
-     "japanese": "だきしめる",
-     "reading": "dakishimeru (dakishimemasu)",
-     "english": "to hug; embrace",
-     "type": "verb-ru",
-     "kanji": "抱きしめる",
+     "japanese": "りれきしょ",
+     "reading": "rirekisho",
+     "english": "résumé",
+     "type": "noun",
+     "kanji": "履歴書",
      "extra": false,
-     "keigo": "お抱きしめになる",
-     "keigoKana": "おだきしめになる",
-     "keigoMasu": "お抱きしめになります",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v14-024",
      "lesson": 14,
-     "japanese": "キスする",
-     "reading": "kisusuru",
-     "english": "to kiss",
-     "type": "verb",
+     "japanese": "クリスマス",
+     "reading": "kurisumasu",
+     "english": "Christmas",
+     "type": "noun",
      "kanji": null,
      "extra": false,
      "keigo": null,
@@ -14719,11 +15083,11 @@
     {
      "id": "v14-025",
      "lesson": 14,
-     "japanese": "すてき (な)",
-     "reading": "suteki (na)",
-     "english": "wonderful; lovely",
-     "type": "adj-na",
-     "kanji": "素敵",
+     "japanese": "バレンタインデー",
+     "reading": "barentaindee",
+     "english": "Valentine's Day",
+     "type": "noun",
+     "kanji": null,
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -14733,10 +15097,10 @@
     {
      "id": "v14-026",
      "lesson": 14,
-     "japanese": "ロマンチック (な)",
-     "reading": "romanchikku (na)",
-     "english": "romantic",
-     "type": "adj-na",
+     "japanese": "ホワイトデー",
+     "reading": "howaitodee",
+     "english": "\"White Day\" (yet another gift-giving day)",
+     "type": "noun",
      "kanji": null,
      "extra": false,
      "keigo": null,
@@ -14747,11 +15111,11 @@
     {
      "id": "v14-027",
      "lesson": 14,
-     "japanese": "おもいやり",
-     "reading": "omoiyari",
-     "english": "thoughtfulness",
-     "type": "noun",
-     "kanji": "思いやり",
+     "japanese": "ほしい",
+     "reading": "hoshii",
+     "english": "to want",
+     "type": "adj-i",
+     "kanji": "欲しい",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -14761,39 +15125,193 @@
     {
      "id": "v14-028",
      "lesson": 14,
-     "japanese": "かんしゃする",
-     "reading": "kanshasuru",
-     "english": "to appreciate",
-     "type": "verb",
-     "kanji": "感謝する",
+     "japanese": "おしゃれ",
+     "reading": "oshare",
+     "english": "fashionable; stylish",
+     "type": "adj-na",
+     "kanji": null,
      "extra": false,
-     "keigo": "感謝なさる",
-     "keigoKana": "かんしゃなさる",
-     "keigoMasu": "感謝なさいます",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v14-029",
      "lesson": 14,
-     "japanese": "プレゼントする",
-     "reading": "purezentosuru",
-     "english": "to give a present",
-     "type": "verb",
+     "japanese": "けち",
+     "reading": "kechi",
+     "english": "stingy; cheap",
+     "type": "adj-na",
      "kanji": null,
      "extra": false,
-     "keigo": "プレゼントなさる",
-     "keigoKana": "ぷれぜんとなさる",
-     "keigoMasu": "プレゼントなさいます",
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
      "keigoAlt": []
     },
     {
      "id": "v14-030",
      "lesson": 14,
-     "japanese": "ほんとうに",
-     "reading": "hontouni",
-     "english": "really; truly",
-     "type": "adverb",
-     "kanji": "本当に",
+     "japanese": "おくる",
+     "reading": "okuru",
+     "english": "to send",
+     "type": "verb-u",
+     "kanji": "送る",
+     "extra": false,
+     "keigo": "お送りになる",
+     "keigoKana": "おおくりになる",
+     "keigoMasu": "お送りになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-031",
+     "lesson": 14,
+     "japanese": "にあう",
+     "reading": "niau",
+     "english": "to look good (on somebody)",
+     "type": "verb-u",
+     "kanji": "似合う",
+     "extra": false,
+     "keigo": "お似合いになる",
+     "keigoKana": "おにあいになる",
+     "keigoMasu": "お似合いになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-032",
+     "lesson": 14,
+     "japanese": "あきらめる",
+     "reading": "akirameru",
+     "english": "to give up",
+     "type": "verb-ru",
+     "kanji": null,
+     "extra": false,
+     "keigo": "お諦めになる",
+     "keigoKana": "おあきらめになる",
+     "keigoMasu": "お諦めになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-033",
+     "lesson": 14,
+     "japanese": "あげる",
+     "reading": "ageru",
+     "english": "to give (to others)",
+     "type": "verb-ru",
+     "kanji": null,
+     "extra": false,
+     "keigo": "お上げになる",
+     "keigoKana": "おあげになる",
+     "keigoMasu": "お上げになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-034",
+     "lesson": 14,
+     "japanese": "くれる",
+     "reading": "kureru",
+     "english": "to give (me)",
+     "type": "verb-ru",
+     "kanji": null,
+     "extra": false,
+     "keigo": "くださる",
+     "keigoKana": "くださる",
+     "keigoMasu": "くださいます",
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-035",
+     "lesson": 14,
+     "japanese": "もらう",
+     "reading": "morau",
+     "english": "to receive",
+     "type": "verb-u",
+     "kanji": null,
+     "extra": false,
+     "keigo": "おもらいになる",
+     "keigoKana": "おもらいになる",
+     "keigoMasu": "おもらいになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-036",
+     "lesson": 14,
+     "japanese": "できる",
+     "reading": "dekiru",
+     "english": "to come into existence; to be made",
+     "type": "verb-ru",
+     "kanji": null,
+     "extra": false,
+     "keigo": "おできになる",
+     "keigoKana": "おできになる",
+     "keigoMasu": "おできになります",
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-037",
+     "lesson": 14,
+     "japanese": "そうだんする",
+     "reading": "soudansuru",
+     "english": "to consult",
+     "type": "verb-irr",
+     "kanji": "相談する",
+     "extra": false,
+     "keigo": "ご相談なさる",
+     "keigoKana": "ごそうだんなさる",
+     "keigoMasu": "ご相談なさいます",
+     "keigoAlt": [
+      "相談なさる",
+      "そうだんなさる",
+      "相談なさいます",
+      "ご相談になる",
+      "ごそうだんになる",
+      "ご相談になります"
+     ]
+    },
+    {
+     "id": "v14-038",
+     "lesson": 14,
+     "japanese": "ちゅういする",
+     "reading": "chuuisuru",
+     "english": "to give warning; to watch out",
+     "type": "verb-irr",
+     "kanji": "注意する",
+     "extra": false,
+     "keigo": "ご注意なさる",
+     "keigoKana": "ごちゅういなさる",
+     "keigoMasu": "ご注意なさいます",
+     "keigoAlt": [
+      "注意なさる",
+      "ちゅういなさる",
+      "注意なさいます",
+      "ご注意になる",
+      "ごちゅういになる",
+      "ご注意になります"
+     ]
+    },
+    {
+     "id": "v14-039",
+     "lesson": 14,
+     "japanese": "プロポーズする",
+     "reading": "puropoozusuru",
+     "english": "to propose marriage",
+     "type": "verb-irr",
+     "kanji": null,
+     "extra": false,
+     "keigo": "プロポーズなさる",
+     "keigoKana": "ぷろぽーずなさる",
+     "keigoMasu": "プロポーズなさいます",
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-040",
+     "lesson": 14,
+     "japanese": "〜くん",
+     "reading": "~kun",
+     "english": "Mr./Ms.... (casual)",
+     "type": "suffix",
+     "kanji": "〜君",
      "extra": false,
      "keigo": null,
      "keigoKana": null,
@@ -14801,140 +15319,182 @@
      "keigoAlt": []
     },
     {
-     "id": "v14-031",
+     "id": "v14-041",
      "lesson": 14,
-     "japanese": "プロポーズ",
-     "reading": "puropoozu",
-     "english": "proposal (marriage)",
-     "type": "noun",
+     "japanese": "〜たち",
+     "reading": "~tachi",
+     "english": "[makes a noun plural]",
+     "type": "suffix",
      "kanji": null,
-     "extra": true,
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
      "keigoAlt": []
     },
     {
-     "id": "v14-032",
+     "id": "v14-042",
      "lesson": 14,
-     "japanese": "ゆびきり",
-     "reading": "yubikiri",
-     "english": "pinky promise",
+     "japanese": "わたしたち",
+     "reading": "watashitachi",
+     "english": "we",
      "type": "noun",
-     "kanji": null,
-     "extra": true,
+     "kanji": "私たち",
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
      "keigoAlt": []
     },
     {
-     "id": "v14-033",
+     "id": "v14-043",
      "lesson": 14,
-     "japanese": "こくはく",
-     "reading": "kokuhaku",
-     "english": "confession of love",
-     "type": "noun",
+     "japanese": "こんな〜",
+     "reading": "konna~",
+     "english": "... like this; this kind of...",
+     "type": "expression",
      "kanji": null,
-     "extra": true,
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
      "keigoAlt": []
     },
     {
-     "id": "v14-034",
+     "id": "v14-044",
      "lesson": 14,
-     "japanese": "れんあい",
-     "reading": "renai",
-     "english": "romance; love",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
+     "japanese": "きゅうに",
+     "reading": "kyuuni",
+     "english": "suddenly",
+     "type": "adverb",
+     "kanji": "急に",
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
      "keigoAlt": []
     },
     {
-     "id": "v14-035",
+     "id": "v14-045",
      "lesson": 14,
-     "japanese": "しつれん",
-     "reading": "shitsuren",
-     "english": "broken heart",
-     "type": "noun",
+     "japanese": "ちょうど",
+     "reading": "choudo",
+     "english": "exactly",
+     "type": "adverb",
      "kanji": null,
-     "extra": true,
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
      "keigoAlt": []
     },
     {
-     "id": "v14-036",
+     "id": "v14-046",
      "lesson": 14,
-     "japanese": "こいびと",
-     "reading": "koibito",
-     "english": "sweetheart",
-     "type": "noun",
+     "japanese": "よく",
+     "reading": "yoku",
+     "english": "well",
+     "type": "adverb",
      "kanji": null,
-     "extra": true,
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
      "keigoAlt": []
     },
     {
-     "id": "v14-037",
+     "id": "v14-047",
      "lesson": 14,
-     "japanese": "デートする",
-     "reading": "deetosuru",
-     "english": "to go on a date",
-     "type": "verb",
+     "japanese": "さあ",
+     "reading": "saa",
+     "english": "I am not sure",
+     "type": "expression",
      "kanji": null,
-     "extra": true,
-     "keigo": "デートなさる",
-     "keigoKana": "でーとなさる",
-     "keigoMasu": "デートなさいます",
-     "keigoAlt": []
-    },
-    {
-     "id": "v14-038",
-     "lesson": 14,
-     "japanese": "どきどきする",
-     "reading": "dokidokisuru",
-     "english": "to be excited; nervous",
-     "type": "verb",
-     "kanji": null,
-     "extra": true,
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
      "keigoAlt": []
     },
     {
-     "id": "v14-039",
+     "id": "v14-048",
      "lesson": 14,
-     "japanese": "ふたりきり",
-     "reading": "futarikiri",
-     "english": "just the two of us",
-     "type": "noun",
+     "japanese": "どうしたらいい",
+     "reading": "doushitaraii",
+     "english": "what should one do",
+     "type": "expression",
      "kanji": null,
-     "extra": true,
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
      "keigoAlt": []
     },
     {
-     "id": "v14-040",
+     "id": "v14-049",
      "lesson": 14,
-     "japanese": "あい",
-     "reading": "ai",
-     "english": "love",
-     "type": "noun",
-     "kanji": null,
-     "extra": true,
+     "japanese": "〜こ",
+     "reading": "~ko",
+     "english": "[generic counter for smaller items]",
+     "type": "counter",
+     "kanji": "〜個",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-050",
+     "lesson": 14,
+     "japanese": "〜さつ",
+     "reading": "~satsu",
+     "english": "[counter for bound volumes]",
+     "type": "counter",
+     "kanji": "〜冊",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-051",
+     "lesson": 14,
+     "japanese": "〜だい",
+     "reading": "~dai",
+     "english": "[counter for equipment]",
+     "type": "counter",
+     "kanji": "〜台",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-052",
+     "lesson": 14,
+     "japanese": "〜ひき",
+     "reading": "~hiki",
+     "english": "[counter for smaller animals]",
+     "type": "counter",
+     "kanji": "〜匹",
+     "extra": false,
+     "keigo": null,
+     "keigoKana": null,
+     "keigoMasu": null,
+     "keigoAlt": []
+    },
+    {
+     "id": "v14-053",
+     "lesson": 14,
+     "japanese": "〜ほん",
+     "reading": "~hon",
+     "english": "[counter for long objects]",
+     "type": "counter",
+     "kanji": "〜本",
+     "extra": false,
      "keigo": null,
      "keigoKana": null,
      "keigoMasu": null,
@@ -14970,7 +15530,7 @@
     },
     {
      "kind": "fill-blank",
-     "question": "I want a car. = くるまが___。",
+     "question": "I want a good grade. = いいせいせきが___。",
      "options": null,
      "correct": null,
      "answer": "ほしいです",
@@ -14988,10 +15548,10 @@
     },
     {
      "kind": "translation",
-     "question": "Translate: I gave a present to my friend.",
+     "question": "Translate: I gave flowers to my friend.",
      "options": null,
      "correct": null,
-     "answer": "ともだちにプレゼントをあげました",
+     "answer": "ともだちにはなをあげました",
      "acceptAlso": [
       "友達にプレゼントを上げました"
      ]
