@@ -128,6 +128,7 @@ QFrame.gram {{ background: {panel}; border: 1px solid {border}; border-radius: 1
 QFrame.gram[extra="1"] {{ background: {extra_bg}; border-color: {extra}; }}
 QLabel.gramPat {{ font-weight: 800; font-size: 16px; }}
 QLabel.gramPat[extra="1"] {{ color: {extra}; }}
+QLabel.gramForm {{ color: {accent}; }}
 QLabel.gramEx {{ color: {muted}; }}
 
 /* ---------- practice mode cards ---------- */

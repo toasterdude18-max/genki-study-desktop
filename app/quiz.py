@@ -40,6 +40,8 @@ def _explain(v):
 
 def _explain_g(g):
     base = f'{g["pattern"]} — {g["meaning"]}'
+    if g.get("formation"):
+        base += f'\n{g["formation"]}'
     ex = g.get("example")
     if ex:
         base += f'\n{ex["jp"]} = {ex["en"]}'
@@ -109,14 +111,32 @@ def quiz_vocab(lesson, n=SESSION_SIZE):
 
 # ---------- grammar ----------
 def grammar_item(grammar, g):
-    """One grammar question: hear/see the example sentence, type its English
-    translation (no multiple choice). Points without an example are skipped."""
+    """One grammar question in one of three typing directions: form the grammar
+    from the base word (form-drill), type the example's English (jp-en), or type
+    the example in Japanese (en-jp). Points without a formation or example are
+    skipped."""
     ex = g.get("example")
-    if not ex:
+    form = g.get("form")
+    modes = []
+    if form:
+        modes.append("form-drill")
+    if ex:
+        modes.extend(["jp-en", "en-jp"])
+    if not modes:
         return None
-    return {"kind": "type", "prompt": ex["jp"], "promptJa": True, "lang": "en",
-            "answers": [ex["en"].rstrip(".")], "explain": _explain_g(g),
-            "speakText": ex["jp"]}
+    mode = random.choice(modes)
+    if mode == "form-drill":
+        rule = g.get("formation") or g["pattern"]
+        return {"kind": "type", "prompt": f'{form["base"]} → ?（{rule}）', "promptJa": True, "lang": "ja",
+                "answers": [a for a in (form["kanji"], form["kana"]) if a],
+                "explain": _explain_g(g), "speakAnswer": form["kana"]}
+    if mode == "jp-en":
+        return {"kind": "type", "prompt": ex["jp"], "promptJa": True, "lang": "en",
+                "answers": [ex["en"].rstrip(".")], "explain": _explain_g(g),
+                "speakText": ex["jp"]}
+    return {"kind": "type", "prompt": ex["en"], "lang": "ja",
+            "answers": [a for a in (ex["jp"], ex.get("kana")) if a],
+            "explain": _explain_g(g), "speakAnswer": ex["jp"]}
 
 
 def quiz_grammar(lesson, n=SESSION_SIZE):
@@ -224,7 +244,11 @@ def grammar_rows(lesson):
     rows = []
     for g in lesson["grammar"]:
         ex = g.get("example")
-        ans = g["meaning"] + (f'\n{ex["jp"]} = {ex["en"]}' if ex else "")
+        ans = g["meaning"]
+        if g.get("formation"):
+            ans += f'\n{g["formation"]}'
+        if ex:
+            ans += f'\n{ex["jp"]} = {ex["en"]}'
         rows.append({"stim": g["pattern"], "ans": ans, "vid": None})
     return rows
 

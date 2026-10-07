@@ -199,9 +199,18 @@ class LessonPage(QWidget):
             pat.setWordWrap(True)
             fl.addWidget(pat)
             fl.addWidget(QLabel(g["meaning"]))
+            if g.get("formation"):
+                fln = QLabel(g["formation"])
+                fln.setProperty("class", "gramForm")
+                fln.setWordWrap(True)
+                fl.addWidget(fln)
             ex = g.get("example")
             if ex:
-                exl = QLabel(f'{ex["jp"]}\n{ex["en"]}')
+                lines = [ex["jp"]]
+                if ex.get("kana"):
+                    lines.append(ex["kana"])
+                lines.append(ex["en"])
+                exl = QLabel("\n".join(lines))
                 exl.setProperty("class", "gramEx")
                 exl.setWordWrap(True)
                 fl.addWidget(exl)
