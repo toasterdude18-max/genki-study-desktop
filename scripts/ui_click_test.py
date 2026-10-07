@@ -159,47 +159,75 @@ def main():
     app_process()
     assert page.tabs.currentIndex() == 2
 
-    # ---- vocab + grammar: menu -> preview table -> quiz ----
+    # ---- vocab: menu -> preview table -> quiz ----
     menu = page.practice_stack.widget(0)
     starts = [b for b in menu.findChildren(QPushButton) if b.text() == "Start"]
-    assert len(starts) == 2, f"expected 2 Start buttons, found {len(starts)}"
-    for btn in starts:
+    assert len(starts) == 1, f"expected 1 Start button, found {len(starts)}"
+    QTest.mouseClick(starts[0], Qt.LeftButton)
+    app_process()
+    assert isinstance(w.stack.currentWidget(), LessonPage), "bounced home on Start"
+    assert page.practice_stack.currentWidget() is page.table_page, "table did not open"
+    assert page.table_page.table.rowCount() > 0, "table is empty"
+    QTest.mouseClick(page.table_page.start_btn, Qt.LeftButton)
+    app_process()
+    assert page.quiz.isVisible(), "quiz did not start from table"
+    answer_item(page)
+    enter_advances(page)
+    # "I don't know" submits a null answer, counts as wrong, resets yellows
+    item_dk = page.quiz.items[page.quiz.i]
+    QTest.mouseClick(page.quiz.dont_know_btn, Qt.LeftButton)
+    app_process()
+    assert page.quiz.checked, "I don't know did not submit"
+    assert page.quiz.feedback_lbl.property("class") == "feedbackBad", \
+        "I don't know must show the wrong-answer banner"
+    assert not page.quiz.dont_know_btn.isVisible(), "button should hide after submitting"
+    if item_dk.get("vocabId"):
+        assert p.word_card(item_dk["vocabId"])["yellow"] == 0, \
+            "I don't know must reset yellow stars"
+    enter_advances(page)
+    finish_quiz(page)
+    assert page.cont_btn.isVisible(), "Continue button missing after a 50-word session"
+    QTest.mouseClick(page.cont_btn, Qt.LeftButton)
+    app_process()
+    assert page.quiz.isVisible(), "Continue did not start another session"
+    assert len(page.quiz.items) == 50, "continued session is not 50 words"
+    page.on_quiz_quit()
+    app_process()
+    page._show_practice()
+    app_process()
+
+    chooses = [b for b in menu.findChildren(QPushButton) if b.text() == "Choose"]
+    assert len(chooses) == 2, f"expected 2 Choose buttons, found {len(chooses)}"
+    gram_hub = page.practice_stack.widget(2)
+
+    # ---- grammar hub: points + every unlocked verb-form drill ----
+    QTest.mouseClick(chooses[0], Qt.LeftButton)
+    app_process()
+    assert page.practice_stack.currentWidget() is gram_hub, "grammar hub did not open"
+    gram_btns = [b for b in gram_hub.findChildren(QPushButton)
+                 if b.text() != "‹ Back to practice"]
+    assert len(gram_btns) >= 6, f"expected >=6 grammar-hub drills on L19, got {len(gram_btns)}"
+    for btn in gram_btns:
         QTest.mouseClick(btn, Qt.LeftButton)
         app_process()
-        assert isinstance(w.stack.currentWidget(), LessonPage), "bounced home on Start"
-        assert page.practice_stack.currentWidget() is page.table_page, "table did not open"
-        assert page.table_page.table.rowCount() > 0, "table is empty"
+        assert page.practice_stack.currentWidget() is page.table_page, "grammar drill table did not open"
+        assert page.table_page.table.rowCount() > 0, f"grammar drill table empty ({btn.text()})"
         QTest.mouseClick(page.table_page.start_btn, Qt.LeftButton)
         app_process()
-        assert page.quiz.isVisible(), "quiz did not start from table"
+        assert isinstance(w.stack.currentWidget(), LessonPage), "grammar drill navigated home"
+        assert page.quiz.isVisible()
+        assert len(page.quiz.items) > 0, f"grammar drill produced no items ({btn.text()})"
         answer_item(page)
         enter_advances(page)
-        # "I don't know" submits a null answer, counts as wrong, resets yellows
-        item_dk = page.quiz.items[page.quiz.i]
-        QTest.mouseClick(page.quiz.dont_know_btn, Qt.LeftButton)
-        app_process()
-        assert page.quiz.checked, "I don't know did not submit"
-        assert page.quiz.feedback_lbl.property("class") == "feedbackBad", \
-            "I don't know must show the wrong-answer banner"
-        assert not page.quiz.dont_know_btn.isVisible(), "button should hide after submitting"
-        if item_dk.get("vocabId"):
-            assert p.word_card(item_dk["vocabId"])["yellow"] == 0, \
-                "I don't know must reset yellow stars"
-        enter_advances(page)
         finish_quiz(page)
-        assert page.cont_btn.isVisible(), "Continue button missing after a 50-word session"
-        QTest.mouseClick(page.cont_btn, Qt.LeftButton)
-        app_process()
-        assert page.quiz.isVisible(), "Continue did not start another session"
-        assert len(page.quiz.items) == 50, "continued session is not 50 words"
-        page.on_quiz_quit()
-        app_process()
         page._show_practice()
         app_process()
+        QTest.mouseClick(chooses[0], Qt.LeftButton)
+        app_process()
+        assert page.practice_stack.currentWidget() is gram_hub
 
     # ---- honorific hub: choose -> table -> quiz (all four sub-drills) ----
-    choose = start_button(page, "Choose")
-    QTest.mouseClick(choose, Qt.LeftButton)
+    QTest.mouseClick(chooses[1], Qt.LeftButton)
     app_process()
     hub_btns = [b for b in page.practice_stack.widget(1).findChildren(QPushButton)
                 if b.text().startswith(HUB_BUTTONS)]
@@ -227,8 +255,9 @@ def main():
         finish_quiz(page)
         page._show_practice()
         app_process()
-        QTest.mouseClick(choose, Qt.LeftButton)
+        QTest.mouseClick(chooses[1], Qt.LeftButton)
         app_process()
+
     # ---- table back navigation: vocab -> table -> back -> menu ----
     QTest.mouseClick(start_button(page, "Start"), Qt.LeftButton)
     app_process()
@@ -243,8 +272,44 @@ def main():
     app_process()
     assert w.stack.currentIndex() == 0
 
+    # ---- lesson 20: humble (謙譲語) + extra-modest (丁重語) sub-drills ----
+    QTest.mouseClick(w.dashboard.lesson_btns[20][0], Qt.LeftButton)
+    app_process()
+    assert isinstance(w.stack.currentWidget(), LessonPage), "lesson 20 did not open"
+    page20 = w.stack.currentWidget()
+    tab_bar20 = page20.tabs.tabBar()
+    QTest.mouseClick(tab_bar20, Qt.LeftButton, Qt.NoModifier, tab_bar20.tabRect(2).center())
+    app_process()
+    menu20 = page20.practice_stack.widget(0)
+    chooses20 = [b for b in menu20.findChildren(QPushButton) if b.text() == "Choose"]
+    QTest.mouseClick(chooses20[1], Qt.LeftButton)  # honorific hub
+    app_process()
+    humble_btns = [b for b in page20.practice_stack.widget(1).findChildren(QPushButton)
+                   if b.text().startswith(("Normal → Humble", "Humble → Normal",
+                                           "Normal → Extra-modest", "Extra-modest → Normal"))]
+    assert len(humble_btns) == 4, f"expected 4 humble/em hub buttons, found {len(humble_btns)}"
+    for btn in humble_btns:
+        QTest.mouseClick(btn, Qt.LeftButton)
+        app_process()
+        assert page20.practice_stack.currentWidget() is page20.table_page, "humble table did not open"
+        assert page20.table_page.table.rowCount() > 0, f"humble table empty ({btn.text()})"
+        QTest.mouseClick(page20.table_page.start_btn, Qt.LeftButton)
+        app_process()
+        assert page20.quiz.isVisible()
+        assert len(page20.quiz.items) > 0, f"humble drill produced no items ({btn.text()})"
+        answer_item(page20)
+        finish_quiz(page20)
+        page20._show_practice()
+        app_process()
+        QTest.mouseClick(chooses20[1], Qt.LeftButton)
+        app_process()
+    page20._back()
+    app_process()
+    assert w.stack.currentIndex() == 0
+
     print("REAL-CLICK TEST PASS — nav safety, word stars, preview tables, banner "
-          "feedback, Enter-to-advance, 4 honorific sub-drills, mute toggle, dark mode")
+          "feedback, Enter-to-advance, grammar hub + verb-form drills, 4 honorific "
+          "sub-drills, 4 humble/extra-modest sub-drills, mute toggle, dark mode")
 
 
 if __name__ == "__main__":

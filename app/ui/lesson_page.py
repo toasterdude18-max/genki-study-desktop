@@ -1,5 +1,6 @@
 """Lesson page: flashcards (with per-word stars), grammar reference, and the
-practice quizzes (vocabulary, grammar, and the four honorific sub-drills)."""
+practice quizzes (vocabulary, grammar points, verb-form drills, honorifics,
+and humble/extra-modest keigo sub-drills)."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QTabWidget,
@@ -11,6 +12,7 @@ from app.quiz import (
     session_items, vocab_item, grammar_item, keigo_item, keigo_groups,
     vocab_rows, grammar_rows, keigo_rows, SESSION_SIZE,
 )
+from app import verb_forms as VF
 from app.ui.quiz_widget import QuizWidget
 from app.ui.quiz_table import QuizTable
 
@@ -29,6 +31,8 @@ class LessonPage(QWidget):
         self.session_capped = False
         self._keigo_verbs = [v for l in data["lessons"] if l["id"] <= lesson_id
                              for v in l["vocab"] if v.get("keigo")]
+        self._all_vocab = [v for l in data["lessons"] if l["id"] <= lesson_id
+                           for v in l["vocab"]]
 
         outer = QVBoxLayout(self)
         outer.setContentsMargins(28, 20, 28, 20)
@@ -271,14 +275,14 @@ class LessonPage(QWidget):
         t2 = QLabel("Grammar Quiz")
         t2.setProperty("class", "modeTitle")
         tg.addWidget(t2)
-        d2 = QLabel("Pattern ↔ meaning and example-sentence translations")
+        d2 = QLabel("Grammar points, verb-form drills and honourific practice")
         d2.setWordWrap(True)
         d2.setProperty("class", "muted")
         tg.addWidget(d2)
         fg.addLayout(tg, 1)
-        bg = QPushButton("Start")
+        bg = QPushButton("Choose")
         bg.setProperty("class", "primary")
-        bg.clicked.connect(lambda _=False: self._show_table("grammar"))
+        bg.clicked.connect(lambda _=False: self.practice_stack.setCurrentWidget(self._gram_hub))
         fg.addWidget(bg)
         lay.addWidget(frame_g)
 
@@ -290,7 +294,7 @@ class LessonPage(QWidget):
         t3 = QLabel("Honorific Drill")
         t3.setProperty("class", "modeTitle")
         tk.addWidget(t3)
-        d3 = QLabel("Four drills turning verbs into 尊敬語 — with audio")
+        d3 = QLabel("尊敬語, 謙譲語 and 丁重語 drills — with audio")
         d3.setWordWrap(True)
         d3.setProperty("class", "muted")
         tk.addWidget(d3)
@@ -303,7 +307,7 @@ class LessonPage(QWidget):
         lay.addWidget(frame_k)
         lay.addStretch(1)
 
-        # hub: the four honorific sub-drills
+        # hub: honorific + humble + extra-modest sub-drills
         self._hub = QWidget()
         hub_lay = QVBoxLayout(self._hub)
         hub_lay.setContentsMargins(4, 12, 4, 4)
@@ -312,7 +316,7 @@ class LessonPage(QWidget):
         hub_back.setProperty("class", "ghost")
         hub_back.clicked.connect(lambda _=False: self.practice_stack.setCurrentIndex(0))
         hub_lay.addWidget(hub_back)
-        for key, name, desc in (
+        hub_entries = [
             ("keigo-en-jp", "English → Japanese",
              "See the meaning, type the honorific (audio after you answer)"),
             ("keigo-jp-en", "Japanese → English",
@@ -321,13 +325,52 @@ class LessonPage(QWidget):
              "Hear the honorific, type the base verb it comes from"),
             ("keigo-norm-hon", "Normal → Honorific",
              "Hear the base verb, type its honorific form"),
-        ):
+        ]
+        if self.lesson_id >= 20:
+            hub_entries += [
+                ("humble-norm", "Normal → Humble",
+                 "See the base verb, type its 謙譲語 form (いただく, お+stem+する, …)"),
+                ("humble-rev", "Humble → Normal",
+                 "See the humble form, type the base verb"),
+                ("em-norm", "Normal → Extra-modest",
+                 "See the base verb, type its 丁重語 form (おる, まいる, ござる, …)"),
+                ("em-rev", "Extra-modest → Normal",
+                 "See the extra-modest form, type the base verb"),
+            ]
+        for key, name, desc in hub_entries:
             b = QPushButton(f"{name}\n{desc}")
             b.setProperty("class", "hub")
             b.setMinimumHeight(72)
             b.clicked.connect(lambda _=False, k=key: self._show_table(k))
             hub_lay.addWidget(b)
         hub_lay.addStretch(1)
+
+        # grammar hub: grammar points + verb-form drills (gated by lesson)
+        self._gram_hub = QWidget()
+        gram_lay = QVBoxLayout(self._gram_hub)
+        gram_lay.setContentsMargins(4, 12, 4, 4)
+        gram_lay.setSpacing(10)
+        gram_back = QPushButton("‹ Back to practice")
+        gram_back.setProperty("class", "ghost")
+        gram_back.clicked.connect(lambda _=False: self.practice_stack.setCurrentIndex(0))
+        gram_lay.addWidget(gram_back)
+        bg0 = QPushButton("Grammar points\nPattern ↔ meaning ↔ formation — 3 typing directions")
+        bg0.setProperty("class", "hub")
+        bg0.setMinimumHeight(72)
+        bg0.clicked.connect(lambda _=False: self._show_table("grammar"))
+        gram_lay.addWidget(bg0)
+        for g in VF.FORM_GROUPS + VF.REVERSE_GROUPS:
+            if g["unlock"] > self.lesson_id:
+                continue
+            desc = ("Type the dictionary form the inflected word comes from"
+                    if g["key"] in ("vf-te-reverse", "vf-ta-reverse")
+                    else f'Dictionary form → {g["label"]} (typing)')
+            b = QPushButton(f'{g["label"]}\n{desc}')
+            b.setProperty("class", "hub")
+            b.setMinimumHeight(64)
+            b.clicked.connect(lambda _=False, k=g["key"]: self._show_table(k))
+            gram_lay.addWidget(b)
+        gram_lay.addStretch(1)
 
         # table: Education-Perfect-style preview before each drill
         self.table_page = QuizTable(self.progress,
@@ -339,7 +382,8 @@ class LessonPage(QWidget):
 
         self.practice_stack.addWidget(menu)   # 0
         self.practice_stack.addWidget(self._hub)  # 1
-        self.practice_stack.addWidget(self.table_page)  # 2
+        self.practice_stack.addWidget(self._gram_hub)  # 2
+        self.practice_stack.addWidget(self.table_page)  # 3
         return page
 
     # ---------- mastery summary ----------
@@ -373,7 +417,29 @@ class LessonPage(QWidget):
         elif key == "grammar":
             title = "Grammar — patterns and meanings"
             rows = grammar_rows(self.lesson)
-            self.table_back_target = 0
+            self.table_back_target = 2
+        elif VF._form_group(key):
+            g = VF._form_group(key)
+            title = f'{g["label"]} — verbs in this drill'
+            if "forms" in g:
+                rows = VF.verb_form_rows(self.progress.eligible_words(
+                    VF.form_pool(self._all_vocab, self.lesson_id)), g)
+            else:
+                rows = VF.reverse_rows(VF.reverse_pool(self._all_vocab, self.lesson_id),
+                                       self._all_vocab)
+            self.table_back_target = 2
+        elif key.startswith("humble-"):
+            title = ("Humble → Normal" if key == "humble-rev" else "Normal → Humble") \
+                + " — verbs in this drill"
+            rows = VF.humble_rows(self.progress.eligible_words(
+                VF.humble_pool(self._all_vocab, self.lesson_id)), key)
+            self.table_back_target = 1
+        elif key.startswith("em-"):
+            title = ("Extra-modest → Normal" if key == "em-rev" else "Normal → Extra-modest") \
+                + " — verbs in this drill"
+            rows = VF.extra_modest_rows(self.progress.eligible_words(
+                VF.extra_modest_pool(self._all_vocab, self.lesson_id)), key)
+            self.table_back_target = 1
         else:
             titles = {"keigo-en-jp": "English → Japanese",
                       "keigo-jp-en": "Japanese → English",
@@ -392,6 +458,15 @@ class LessonPage(QWidget):
             return self.progress.eligible_words(self.lesson["vocab"])
         if key == "grammar":
             return self.lesson["grammar"]
+        if VF._form_group(key):
+            g = VF._form_group(key)
+            if "forms" in g:
+                return self.progress.eligible_words(VF.form_pool(self._all_vocab, self.lesson_id))
+            return VF.reverse_pool(self._all_vocab, self.lesson_id)
+        if key.startswith("humble-"):
+            return self.progress.eligible_words(VF.humble_pool(self._all_vocab, self.lesson_id))
+        if key.startswith("em-"):
+            return self.progress.eligible_words(VF.extra_modest_pool(self._all_vocab, self.lesson_id))
         verbs = self.progress.eligible_words(self._keigo_verbs)
         if key == "keigo-hon-norm":
             return keigo_groups(verbs)
@@ -402,6 +477,15 @@ class LessonPage(QWidget):
             return vocab_item
         if key == "grammar":
             return grammar_item
+        if VF._form_group(key):
+            g = VF._form_group(key)
+            if "forms" in g:
+                return lambda pool, x: VF.verb_form_item(pool, x, g)
+            return lambda pool, x: VF.reverse_form_item(self._all_vocab, x)
+        if key.startswith("humble-"):
+            return lambda pool, x: VF.humble_item(pool, x, key)
+        if key.startswith("em-"):
+            return lambda pool, x: VF.extra_modest_item(pool, x, key)
         return lambda pool, x: keigo_item(pool, x, key)
 
     def _start_quiz(self, key):
