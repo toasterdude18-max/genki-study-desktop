@@ -11,7 +11,14 @@ from PySide6.QtWidgets import (
 
 from app import models as M
 from app import tts
-from app.quiz import grade
+from app.quiz import grade, is_exact
+
+
+def set_class(widget, cls):
+    """Change a widget's QSS class and re-polish so the new style shows at once."""
+    widget.setProperty("class", cls)
+    widget.style().unpolish(widget)
+    widget.style().polish(widget)
 
 
 class QuizWidget(QFrame):
@@ -156,9 +163,9 @@ class QuizWidget(QFrame):
         self.prompt_lbl.style().polish(self.prompt_lbl)
 
         self.feedback_lbl.setText("")
-        self.feedback_lbl.setProperty("class", "")
+        set_class(self.feedback_lbl, "")
         self.pips_lbl.setText("")
-        self.pips_lbl.setProperty("class", "")
+        set_class(self.pips_lbl, "")
         self.checked = False
         self.answer = None
         self.check_btn.setEnabled(True)
@@ -185,7 +192,8 @@ class QuizWidget(QFrame):
         text = self.answer_edit.text()
         if not text.strip():
             return
-        self._submit(q, grade(q, text))
+        ok = grade(q, text)
+        self._submit(q, ok, close=ok and not is_exact(q, text))
 
     def _dont_know(self):
         """Submit a null answer — exactly like getting it wrong."""
@@ -197,12 +205,15 @@ class QuizWidget(QFrame):
         if not q.get("speakAnswer") and q.get("speakText"):
             self._speak(q["speakText"])  # hear the word again when the answer is English
 
-    def _submit(self, q, ok):
+    def _submit(self, q, ok, close=False):
         self.checked = True
         if ok:
             self.score += 1
-        self.feedback_lbl.setProperty("class", "feedbackOk" if ok else "feedbackBad")
-        self.feedback_lbl.setText("Correct!" if ok else f"Not quite — {q['explain']}")
+        set_class(self.feedback_lbl, "feedbackOk" if ok else "feedbackBad")
+        if ok and close:
+            self.feedback_lbl.setText(f"Correct! (close enough) — model answer: {q['answers'][0]}")
+        else:
+            self.feedback_lbl.setText("Correct!" if ok else f"Not quite — {q['explain']}")
         # keep the input enabled: the next Enter advances to the next question
         self.answer_given.emit(q, ok)
         self.check_btn.setText("Finish" if self.i + 1 >= len(self.items) else "Next")
@@ -243,11 +254,11 @@ class QuizWidget(QFrame):
         parts.append("●" * yellow + "○" * (M.YELLOW_MAX - yellow))
         line = " ".join(p for p in parts if p)
         if status.get("gained_green"):
-            self.pips_lbl.setProperty("class", "starGain")
+            set_class(self.pips_lbl, "starGain")
             line = f"⭐ Green star earned!  {line}"
         elif status.get("lost"):
-            self.pips_lbl.setProperty("class", "feedbackBad")
+            set_class(self.pips_lbl, "feedbackBad")
             line = f"Yellow stars reset  {line}"
         else:
-            self.pips_lbl.setProperty("class", "pips")
+            set_class(self.pips_lbl, "pips")
         self.pips_lbl.setText(line)

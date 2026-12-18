@@ -7,6 +7,7 @@ quiz_keigo_en_jp / jp_en / hon_norm / norm_hon — the four honorific sub-drills
 Every vocab item carries vocabId so the engine can update that word's stars,
 and speakText / speakAnswer so the quiz widget can read Japanese aloud.
 """
+import difflib
 import random
 import re
 
@@ -68,7 +69,10 @@ def session_items(pool, make, n=SESSION_SIZE):
     random.shuffle(bag)
     pending = []  # [position, word]
     items = []
-    while len(items) < n:
+    attempts = 0
+    max_attempts = n * 10 + len(pool)   # guard: builders may return None for some words
+    while len(items) < n and attempts < max_attempts:
+        attempts += 1
         due = [p for p in pending if p[0] <= len(items)]
         if due:
             _, w = due[0]
@@ -132,7 +136,7 @@ def grammar_item(grammar, g):
                 "explain": _explain_g(g), "speakAnswer": form["kana"]}
     if mode == "jp-en":
         return {"kind": "type", "prompt": ex["jp"], "promptJa": True, "lang": "en",
-                "answers": [ex["en"].rstrip(".")], "explain": _explain_g(g),
+                "answers": [ex["en"]], "fuzzy": True, "explain": _explain_g(g),
                 "speakText": ex["jp"]}
     return {"kind": "type", "prompt": ex["en"], "lang": "ja",
             "answers": [a for a in (ex["jp"], ex.get("kana")) if a],
@@ -276,7 +280,106 @@ def keigo_rows(data, lesson_id, direction):
     return rows
 
 
+# ---------- grading ----------
+_CONTRACTIONS = [
+    (r"\bcan't\b", "can not"), (r"\bcannot\b", "can not"), (r"\bwon't\b", "will not"),
+    (r"\bshan't\b", "shall not"), (r"\bain't\b", "am not"),
+    (r"n't\b", " not"), (r"'re\b", " are"), (r"'ve\b", " have"), (r"'ll\b", " will"),
+    (r"'d\b", " would"), (r"\bi'm\b", "i am"), (r"\bim\b", "i am"),
+    (r"\b(it|that|there|here|what|who|where|he|she)'s\b", r"\1 is"),
+    (r"\b(it|that|there|what|he|she)s\b(?= )", r"\1 is"),
+]
+_DROP = {"a", "an", "the"}
+_NEGATIONS = {"not", "no", "never", "nothing", "nobody", "none", "neither", "nor"}
+
+
+def _sentence_tokens(s):
+    s = str(s or "").lower().replace("’", "'")
+    for pat, rep in _CONTRACTIONS:
+        s = re.sub(pat, rep, s)
+    s = s.replace("'", "")                       # takeshi's -> takeshis, o'clock -> oclock
+    s = re.sub(r"[^\w\s]", " ", s)               # punctuation and symbols -> spaces
+    return [t for t in s.split() if t not in _DROP]
+
+
+_FILLER = {"is", "are", "am", "was", "to", "of", "in", "at", "on", "for", "it", "that",
+           "do", "does", "did", "very", "really", "so", "too", "also", "just", "i", "and"}
+
+
+def _typo_distance(x, y):
+    """Optimal-string-alignment distance (insert/delete/substitute/transpose)."""
+    d = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]
+    for i in range(len(x) + 1):
+        d[i][0] = i
+    for j in range(len(y) + 1):
+        d[0][j] = j
+    for i in range(1, len(x) + 1):
+        for j in range(1, len(y) + 1):
+            cost = 0 if x[i - 1] == y[j - 1] else 1
+            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)
+            if i > 1 and j > 1 and x[i - 1] == y[j - 2] and x[i - 2] == y[j - 1]:
+                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+    return d[len(x)][len(y)]
+
+
+def _is_typo(x, y):
+    """A misspelling of the same word, not a different word: both words are at
+    least 4 letters, and 1 edit apart (2 for words of 8+ letters)."""
+    if min(len(x), len(y)) < 4:
+        return False
+    return _typo_distance(x, y) <= (2 if max(len(x), len(y)) >= 8 else 1)
+
+
+def close_enough(typed, model):
+    """True when an English sentence matches the model answer closely enough.
+
+    Forgiven: case, punctuation, contractions (I'm / Im / I am), articles
+    (a / an / the), spelling slips inside a word (libary, freind), and one
+    missing or extra short filler word (is, to, very, ...).
+    Never forgiven: a different word, a changed negation or number, or more
+    than one missing/extra word — those change the meaning."""
+    a, b = _sentence_tokens(typed), _sentence_tokens(model)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    if [t for t in a if t in _NEGATIONS] != [t for t in b if t in _NEGATIONS]:
+        return False
+    if [t for t in a if t.isdigit()] != [t for t in b if t.isdigit()]:
+        return False
+    extra_words = 0
+    typos = 0
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        typed_part, model_part = a[i1:i2], b[j1:j2]
+        if op == "replace" and len(typed_part) == len(model_part):
+            for x, y in zip(typed_part, model_part):
+                if not _is_typo(x, y):
+                    return False
+                typos += 1
+            continue
+        # insert / delete / uneven replace: words added or missing
+        if op == "replace":
+            return False
+        for w in typed_part + model_part:
+            if w not in _FILLER:
+                return False
+            extra_words += 1
+    return extra_words <= 1 and typos <= 3
+
+
 def grade(item, answer):
-    if item["kind"] == "mc":
-        return answer == item["correct"]
+    typed = norm(answer)
+    if not typed:
+        return False
+    if typed in [norm(a) for a in item["answers"]]:
+        return True
+    if item.get("fuzzy"):
+        return any(close_enough(answer, a) for a in item["answers"])
+    return False
+
+
+def is_exact(item, answer):
+    """True when the answer matched exactly (no fuzzy forgiveness needed)."""
     return norm(answer) in [norm(a) for a in item["answers"]]

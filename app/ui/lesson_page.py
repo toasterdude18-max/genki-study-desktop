@@ -492,6 +492,10 @@ class LessonPage(QWidget):
         self.key = key
         pool = self._quiz_pool(key)
         items = session_items(pool, self._make_for(key))
+        if not items:
+            self.table_page.show_notice("Nothing to practise in this drill yet — "
+                                        "try another drill or a later lesson.")
+            return
         self.session_capped = len(items) >= SESSION_SIZE
         self.greens_gained = 0
         self.tabs.hide()

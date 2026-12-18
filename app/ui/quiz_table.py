@@ -48,14 +48,21 @@ class QuizTable(QWidget):
         lay.addWidget(self.table, 1)
 
         foot = QHBoxLayout()
-        foot.addStretch(1)
+        self.notice_lbl = QLabel("")
+        self.notice_lbl.setProperty("class", "muted")
+        self.notice_lbl.setWordWrap(True)
+        foot.addWidget(self.notice_lbl, 1)
         self.start_btn = QPushButton("Start")
         self.start_btn.setProperty("class", "primary")
         self.start_btn.clicked.connect(self.on_start)
         foot.addWidget(self.start_btn)
         lay.addLayout(foot)
 
+    def show_notice(self, text):
+        self.notice_lbl.setText(text)
+
     def set_rows(self, title, rows):
+        self.notice_lbl.setText("")
         self.title_lbl.setText(title)
         self.count_lbl.setText(f"{len(rows)} item(s)")
         self.table.setRowCount(0)
