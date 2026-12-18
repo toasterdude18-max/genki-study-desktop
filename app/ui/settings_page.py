@@ -53,6 +53,11 @@ class SettingsPage(QWidget):
         goal_row.addWidget(self.goal_spin)
         fl.addLayout(goal_row)
 
+        self.retype_check = QCheckBox("Retype wrong answers before moving on (Education Perfect style)")
+        self.retype_check.setChecked(bool(self.progress.data.get("retypeWrong", True)))
+        self.retype_check.toggled.connect(lambda v: self.progress.set(retypeWrong=v))
+        fl.addWidget(self.retype_check)
+
         self.sound_check = QCheckBox("Read Japanese aloud (Japanese Windows voice)")
         self._voice_ok = tts.has_ja_voice()
         if self._voice_ok:
@@ -120,7 +125,9 @@ class SettingsPage(QWidget):
         for widget, setter, value in (
                 (self.goal_spin, self.goal_spin.setValue, self.progress.data.get("dailyGoal", 50)),
                 (self.sound_check, self.sound_check.setChecked,
-                 self._voice_ok and bool(self.progress.data.get("soundOn", True)))):
+                 self._voice_ok and bool(self.progress.data.get("soundOn", True))),
+                (self.retype_check, self.retype_check.setChecked,
+                 bool(self.progress.data.get("retypeWrong", True)))):
             widget.blockSignals(True)
             setter(value)
             widget.blockSignals(False)

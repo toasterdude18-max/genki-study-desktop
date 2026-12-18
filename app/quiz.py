@@ -90,9 +90,15 @@ def session_items(pool, make, n=SESSION_SIZE):
 
 
 # ---------- vocabulary ----------
-def vocab_item(vocab, v):
-    """One typing question for a word: EN→JP or JP→EN (no multiple choice)."""
-    mode = random.choice(("type-jp", "type-en"))
+def vocab_item(vocab, v, direction="both"):
+    """One typing question for a word. direction: "both" (random), "en-jp"
+    (see English, type Japanese) or "jp-en" (see Japanese, type English)."""
+    if direction == "en-jp":
+        mode = "type-jp"
+    elif direction == "jp-en":
+        mode = "type-en"
+    else:
+        mode = random.choice(("type-jp", "type-en"))
     if mode == "type-jp":
         return {"kind": "type", "prompt": v["english"], "lang": "ja",
                 "answers": [a for a in (v.get("kanji"), v["japanese"], v["reading"]) if a],
@@ -102,9 +108,9 @@ def vocab_item(vocab, v):
             "speakText": v["japanese"], "vocabId": v["id"]}
 
 
-def quiz_words(vocab, n=SESSION_SIZE):
-    """Mixed JP<->EN session from an explicit word list (re-presentation + refill)."""
-    return session_items(vocab, vocab_item, n)
+def quiz_words(vocab, n=SESSION_SIZE, direction="both"):
+    """JP<->EN session from an explicit word list (re-presentation + refill)."""
+    return session_items(vocab, lambda pool, v: vocab_item(pool, v, direction), n)
 
 
 def quiz_vocab(lesson, n=SESSION_SIZE):
@@ -278,6 +284,38 @@ def keigo_rows(data, lesson_id, direction):
                          "ans": " / ".join(_show_pair(b) for b in bases),
                          "vid": bases[0]["id"]})
     return rows
+
+
+# ---------- EP-style helpers ----------
+_KANA_ONLY = re.compile(r"^[\u3040-\u30ffー〜・\s]+$")
+
+
+def hint_target(item):
+    """The answer a hint spells out: for Japanese answers the first kana-only
+    one (easier to type than kanji), otherwise the first answer."""
+    answers = [a for a in item["answers"] if a]
+    if item.get("lang") == "ja":
+        kana = [a for a in answers if _KANA_ONLY.match(a)]
+        if kana:
+            return kana[0]
+    return answers[0]
+
+
+def hint_text(item, letters):
+    """The first `letters` characters of the hint target."""
+    return hint_target(item)[:max(0, letters)]
+
+
+def pool_key(x):
+    """The vocab id a pool entry belongs to (matches the preview row's vid),
+    or None for entries that have no word (grammar points)."""
+    if isinstance(x, tuple):                 # honorific→normal group: (kana, bases)
+        return x[1][0]["id"]
+    if isinstance(x, dict):
+        if x.get("verbBase"):
+            return x["verbBase"]             # inflected form: row shows its base verb
+        return x.get("id")
+    return None
 
 
 # ---------- grading ----------

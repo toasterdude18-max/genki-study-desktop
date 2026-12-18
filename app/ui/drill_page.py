@@ -1,4 +1,6 @@
-"""Standalone drill page (e.g. weak words) reusing QuizWidget."""
+"""Standalone drill page (weak words across all lessons) reusing QuizWidget."""
+import random
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QFrame,
@@ -8,21 +10,25 @@ from app.ui.quiz_widget import QuizWidget
 
 
 class DrillPage(QWidget):
-    def __init__(self, progress, items, title, on_back, on_change=None, parent=None):
+    """make_items() builds a fresh session each time (Again re-reads the
+    current weak words)."""
+
+    def __init__(self, progress, make_items, title, on_back, on_change=None, parent=None):
         super().__init__(parent)
         self.progress = progress
-        self.items = items
+        self.make_items = make_items
         self.title = title
         self.on_back = on_back
         self.on_change = on_change
         self.greens_gained = 0
+        self.mistakes = []
 
         outer = QVBoxLayout(self)
         outer.setContentsMargins(28, 20, 28, 20)
         outer.setSpacing(14)
 
         header = QHBoxLayout()
-        back = QPushButton("‹ Back")
+        back = QPushButton("‹ Dashboard")
         back.setProperty("class", "ghost")
         back.clicked.connect(self.on_back)
         header.addWidget(back)
@@ -58,13 +64,18 @@ class DrillPage(QWidget):
         self.res_note = QLabel("")
         self.res_note.setProperty("class", "muted")
         self.res_note.setAlignment(Qt.AlignCenter)
+        self.res_note.setWordWrap(True)
         res.addWidget(self.res_note)
         row = QHBoxLayout()
         row.addStretch(1)
-        again = QPushButton("Again")
-        again.setProperty("class", "primary")
-        again.clicked.connect(self._restart)
-        row.addWidget(again)
+        self.redo_btn = QPushButton("Redo mistakes")
+        self.redo_btn.setProperty("class", "primary")
+        self.redo_btn.clicked.connect(self._redo)
+        row.addWidget(self.redo_btn)
+        self.again_btn = QPushButton("Again")
+        self.again_btn.setProperty("class", "primary")
+        self.again_btn.clicked.connect(self._restart)
+        row.addWidget(self.again_btn)
         done = QPushButton("Back")
         done.setProperty("class", "ghost")
         done.clicked.connect(self.on_back)
@@ -77,15 +88,33 @@ class DrillPage(QWidget):
         outer.addLayout(rwrap, 1)
         self.result_frame.hide()
 
-        self.quiz.start(self.items, sound=self.progress.data.get("soundOn", True))
+        self._restart()
 
-    def _restart(self):
+    def _run(self, items):
         self.result_frame.hide()
         self.greens_gained = 0
-        self.quiz.start(self.items, sound=self.progress.data.get("soundOn", True))
+        if not items:
+            self.res_score.setText("No weak words")
+            self.res_note.setText("Nothing to drill: weak words are ones you've missed that "
+                                  "don't have a green star yet. Practise some lessons first.")
+            self.redo_btn.hide()
+            self.again_btn.hide()
+            self.result_frame.show()
+            return
+        self.quiz.start(items, sound=self.progress.data.get("soundOn", True),
+                        retype=self.progress.data.get("retypeWrong", True))
 
-    def _on_answer(self, item, ok):
-        if not item.get("vocabId"):
+    def _restart(self):
+        self._run(self.make_items())
+
+    def _redo(self):
+        items = [dict(q) for q in self.mistakes]
+        random.shuffle(items)
+        self._run(items)
+
+    def _on_answer(self, item, ok, hinted=False):
+        if not item.get("vocabId") or (ok and hinted):
+            self.quiz.show_word_status(None)
             return
         status = self.progress.word_answer(item["vocabId"], ok)
         self.quiz.show_word_status(status)
@@ -96,11 +125,15 @@ class DrillPage(QWidget):
 
     def _on_finished(self, result):
         score, total = result["score"], result["total"]
+        self.mistakes = result.get("mistakes", [])
         ratio = score / total if total else 0
         xp = round(ratio * 20) + (5 if ratio == 1 else 0)
         self.progress.add_xp(xp)
         self.res_score.setText(f"{score} / {total}")
         self.res_note.setText(f"+{xp} XP · {self.greens_gained} green star(s) earned")
+        self.redo_btn.setText(f"Redo mistakes ({len(self.mistakes)})")
+        self.redo_btn.setVisible(bool(self.mistakes))
+        self.again_btn.show()
         self.result_frame.show()
         if self.on_change:
             self.on_change()

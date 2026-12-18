@@ -1,4 +1,4 @@
-"""Dashboard: stat cards and the word-mastery lesson grid."""
+"""Dashboard: stat cards, weak-words drill and the word-mastery lesson grid."""
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QGridLayout,
     QScrollArea, QFrame,
@@ -22,11 +22,12 @@ def _stat_card(value, label):
 
 
 class Dashboard(QWidget):
-    def __init__(self, data, progress, open_lesson, parent=None):
+    def __init__(self, data, progress, open_lesson, open_weak=None, parent=None):
         super().__init__(parent)
         self.setObjectName("dashPage")  # orange home page (see theme)
         self.progress = progress
         self.open_lesson = open_lesson
+        self.open_weak = open_weak
         self.all_vocab = [v for l in data["lessons"] for v in l["vocab"]]
 
         page = QVBoxLayout(self)
@@ -47,6 +48,21 @@ class Dashboard(QWidget):
         for c in (self.xp_card, self.streak_card, self.words_card, self.goal_card):
             stats.addWidget(c, 1)
         page.addLayout(stats)
+
+        weak_row = QHBoxLayout()
+        weak_text = QVBoxLayout()
+        weak_title = QLabel("Weak words")
+        weak_title.setProperty("class", "h2")
+        weak_text.addWidget(weak_title)
+        self.weak_lbl = QLabel("")
+        self.weak_lbl.setProperty("class", "muted")
+        weak_text.addWidget(self.weak_lbl)
+        weak_row.addLayout(weak_text, 1)
+        self.weak_btn = QPushButton("Practise weak words")
+        self.weak_btn.setProperty("class", "primary")
+        self.weak_btn.clicked.connect(lambda _=False: self.open_weak and self.open_weak())
+        weak_row.addWidget(self.weak_btn)
+        page.addLayout(weak_row)
 
         sub = QLabel("Lessons")
         sub.setProperty("class", "h2")
@@ -79,6 +95,12 @@ class Dashboard(QWidget):
         self.streak_card.findChild(QLabel).setText(f"🔥 {p.data['streak']}")
         all_ids = [v["id"] for v in self.all_vocab]
         self.words_card.findChild(QLabel).setText(f"🟢 {p.mastered_words(all_ids)}/{len(all_ids)}")
+        weak = len(p.weak_drill_words(self.all_vocab, limit=len(self.all_vocab)))
+        self.weak_lbl.setText(
+            f"{weak} word(s) you've missed that aren't green yet — drill up to "
+            f"{M.WEAK_DRILL_SIZE} of the worst, from every lesson" if weak else
+            "Words you miss in any lesson collect here for extra practice.")
+        self.weak_btn.setEnabled(weak > 0)
         goal = p.data["dailyGoal"]
         self.goal_card.findChild(QLabel).setText(f"{p.today_xp()}/{goal}")
 

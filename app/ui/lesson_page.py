@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
 from app import models as M
 from app.quiz import (
     session_items, vocab_item, grammar_item, keigo_item, keigo_groups,
-    vocab_rows, grammar_rows, keigo_rows, SESSION_SIZE,
+    vocab_rows, grammar_rows, keigo_rows, pool_key,
 )
 from app import verb_forms as VF
 from app.ui.quiz_widget import QuizWidget
@@ -29,6 +29,8 @@ class LessonPage(QWidget):
         self.key = "vocab"
         self.greens_gained = 0
         self.session_capped = False
+        self.selected = set()       # ticked vocab ids for the current drill (empty = all)
+        self.mistakes = []          # wrong items from the last session (for "Redo")
         self._keigo_verbs = [v for l in data["lessons"] if l["id"] <= lesson_id
                              for v in l["vocab"] if v.get("keigo")]
         self._all_vocab = [v for l in data["lessons"] if l["id"] <= lesson_id
@@ -105,7 +107,11 @@ class LessonPage(QWidget):
         self.again_btn.setProperty("class", "primary")
         self.again_btn.clicked.connect(self._start_current)
         row.addWidget(self.again_btn)
-        self.cont_btn = QPushButton(f"Continue (+{SESSION_SIZE})")
+        self.redo_btn = QPushButton("Redo mistakes")
+        self.redo_btn.setProperty("class", "primary")
+        self.redo_btn.clicked.connect(self._redo_mistakes)
+        row.addWidget(self.redo_btn)
+        self.cont_btn = QPushButton("Continue")
         self.cont_btn.setProperty("class", "primary")
         self.cont_btn.clicked.connect(self._start_current)
         row.addWidget(self.cont_btn)
@@ -121,6 +127,7 @@ class LessonPage(QWidget):
         outer.addLayout(result_wrap, 1)
         self.result_frame.hide()
         self.cont_btn.hide()
+        self.redo_btn.hide()
 
         self._refresh_mastery()
 
@@ -235,9 +242,11 @@ class LessonPage(QWidget):
         lay.setSpacing(12)
         hint = QLabel("Correct answers build yellow stars on each word; a miss resets them. "
                       "Three yellows become a permanent green star (one per word per day). "
-                      "Sessions run up to 50 words with an option to continue; every word is "
-                      "re-presented within the next 10. Green words rest until the whole list "
-                      "is green or two days pass.")
+                      "Choose 10, 25 or 50 questions and the direction in the word list; tick "
+                      "words to study only those. Get one wrong and you retype it before "
+                      "moving on; Hint shows the next letter (no star). Every word comes back "
+                      "within 10 questions, and green words rest until the whole list is green "
+                      "or two days pass.")
         hint.setWordWrap(True)
         hint.setProperty("class", "muted")
         lay.addWidget(hint)
@@ -374,7 +383,7 @@ class LessonPage(QWidget):
 
         # table: Education-Perfect-style preview before each drill
         self.table_page = QuizTable(self.progress,
-                                    on_start=lambda: self._start_quiz(self.table_key),
+                                    on_start=self._start_from_table,
                                     on_back=lambda: self.practice_stack.setCurrentIndex(
                                         self.table_back_target))
         self.table_key = "vocab"
@@ -448,33 +457,36 @@ class LessonPage(QWidget):
             title = f'{titles[key]} — words in this drill'
             rows = keigo_rows(self.data, self.lesson_id, key)
             self.table_back_target = 1
-        self.table_page.set_rows(title, self._sort_rows(rows))
+        self.table_page.set_rows(title, self._sort_rows(rows), show_direction=(key == "vocab"))
         self.practice_stack.setCurrentWidget(self.table_page)
 
-    def _quiz_pool(self, key):
+    def _quiz_pool(self, key, rest_greens=True):
         """Eligible items for a quiz. Green-starred words rest until the whole
-        list is green or two days have passed since their last green."""
+        list is green or two days have passed since their last green
+        (rest_greens=False gives the full list, used for ticked words)."""
+        eligible = self.progress.eligible_words if rest_greens else (lambda words: words)
         if key == "vocab":
-            return self.progress.eligible_words(self.lesson["vocab"])
+            return eligible(self.lesson["vocab"])
         if key == "grammar":
             return self.lesson["grammar"]
         if VF._form_group(key):
             g = VF._form_group(key)
             if "forms" in g:
-                return self.progress.eligible_words(VF.form_pool(self._all_vocab, self.lesson_id))
+                return eligible(VF.form_pool(self._all_vocab, self.lesson_id))
             return VF.reverse_pool(self._all_vocab, self.lesson_id)
         if key.startswith("humble-"):
-            return self.progress.eligible_words(VF.humble_pool(self._all_vocab, self.lesson_id))
+            return eligible(VF.humble_pool(self._all_vocab, self.lesson_id))
         if key.startswith("em-"):
-            return self.progress.eligible_words(VF.extra_modest_pool(self._all_vocab, self.lesson_id))
-        verbs = self.progress.eligible_words(self._keigo_verbs)
+            return eligible(VF.extra_modest_pool(self._all_vocab, self.lesson_id))
+        verbs = eligible(self._keigo_verbs)
         if key == "keigo-hon-norm":
             return keigo_groups(verbs)
         return verbs
 
     def _make_for(self, key):
         if key == "vocab":
-            return vocab_item
+            direction = self.progress.data.get("vocabDirection", "both")
+            return lambda pool, x: vocab_item(pool, x, direction)
         if key == "grammar":
             return grammar_item
         if VF._form_group(key):
@@ -488,26 +500,52 @@ class LessonPage(QWidget):
             return lambda pool, x: VF.extra_modest_item(pool, x, key)
         return lambda pool, x: keigo_item(pool, x, key)
 
+    def _session_size(self):
+        return int(self.progress.data.get("sessionSize", 50))
+
+    def _start_from_table(self):
+        self.selected = self.table_page.selected_vids()
+        self._start_quiz(self.table_key)
+
     def _start_quiz(self, key):
         self.key = key
-        pool = self._quiz_pool(key)
-        items = session_items(pool, self._make_for(key))
+        if self.selected:
+            pool = [x for x in self._quiz_pool(key, rest_greens=False)
+                    if pool_key(x) in self.selected]
+        else:
+            pool = self._quiz_pool(key)
+        size = self._session_size()
+        items = session_items(pool, self._make_for(key), size)
         if not items:
             self.table_page.show_notice("Nothing to practise in this drill yet — "
                                         "try another drill or a later lesson.")
             return
-        self.session_capped = len(items) >= SESSION_SIZE
+        self._run(items, capped=len(items) >= size)
+
+    def _run(self, items, capped=False):
+        self.session_capped = capped
         self.greens_gained = 0
         self.tabs.hide()
-        self.quiz.start(items, sound=self.progress.data.get("soundOn", True))
+        self.quiz.start(items, sound=self.progress.data.get("soundOn", True),
+                        retype=self.progress.data.get("retypeWrong", True))
 
     def _start_current(self):
         self.result_frame.hide()
         self._start_quiz(self.key)
 
-    def _on_answer(self, item, ok):
+    def _redo_mistakes(self):
+        """EP-style: go straight back over just the questions you got wrong."""
+        if not self.mistakes:
+            return
+        import random
+        items = [dict(q) for q in self.mistakes]
+        random.shuffle(items)
+        self.result_frame.hide()
+        self._run(items, capped=False)
+
+    def _on_answer(self, item, ok, hinted=False):
         status = None
-        if item.get("vocabId"):
+        if item.get("vocabId") and not (ok and hinted):   # hinted right answers earn no star
             status = self.progress.word_answer(item["vocabId"], ok)
             if status.get("gained_green"):
                 self.greens_gained += 1
@@ -523,11 +561,15 @@ class LessonPage(QWidget):
         self._refresh_mastery()
         self.res_title.setText("Perfect!" if ratio == 1 else "Great job!")
         self.res_score.setText(f"{score} / {total}")
+        self.mistakes = result.get("mistakes", [])
         note = f"+{xp} XP · {self.greens_gained} green star(s) earned"
         if self.session_capped:
-            note += " · 50-word session — continue for another"
+            note += f" · {total}-question session — continue for another"
         self.res_note.setText(note)
+        self.cont_btn.setText(f"Continue (+{self._session_size()})")
         self.cont_btn.setVisible(self.session_capped)
+        self.redo_btn.setText(f"Redo mistakes ({len(self.mistakes)})")
+        self.redo_btn.setVisible(bool(self.mistakes))
         self.result_frame.show()
         if self.on_change:
             self.on_change()

@@ -136,6 +136,17 @@ class Progress:
         pairs.sort(key=lambda t: (-t[1]["wrong"], t[0]["id"]))
         return pairs
 
+    def weak_drill_words(self, vocab_items, limit=M.WEAK_DRILL_SIZE):
+        """Words to drill on the dashboard: missed at least once and not yet
+        green, most-missed first (ties: worst right/wrong ratio, then id)."""
+        pairs = []
+        for v in vocab_items:
+            c = self.word_card(v["id"])
+            if c["wrong"] > 0 and c["green"] == 0:
+                pairs.append((v, c))
+        pairs.sort(key=lambda t: (-t[1]["wrong"], t[1]["right"], t[0]["id"]))
+        return [v for v, _ in pairs[:limit]]
+
     def eligible_words(self, vocab_items, days=2):
         """Words allowed in the next quiz round.
 

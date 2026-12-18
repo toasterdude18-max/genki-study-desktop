@@ -226,3 +226,67 @@ def test_frozen_app_dir_is_shared(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "executable", str(exe_dir / "Genki Study.exe"))
     assert paths.app_dir() == str(exe_dir)
     assert paths.log_path() == str(exe_dir / "data" / "state" / "app.log")
+
+
+# ---------- 1.4.0: EP-style study features ----------
+def _lesson(i):
+    data = json.load(open(DATA_PATH, encoding="utf-8"))
+    return data, data["lessons"][i - 1]
+
+
+@pytest.mark.parametrize("direction,lang", [("jp-en", "en"), ("en-jp", "ja")])
+def test_vocab_direction_is_respected(direction, lang):
+    _, l1 = _lesson(1)
+    items = quiz.session_items(l1["vocab"], lambda p, v: quiz.vocab_item(p, v, direction), 30)
+    assert {it["lang"] for it in items} == {lang}
+
+
+def test_vocab_both_directions_by_default():
+    _, l1 = _lesson(1)
+    items = quiz.session_items(l1["vocab"], quiz.vocab_item, 50)
+    assert {it["lang"] for it in items} == {"ja", "en"}
+
+
+def test_session_size_option():
+    _, l1 = _lesson(1)
+    assert len(quiz.session_items(l1["vocab"], quiz.vocab_item, 10)) == 10
+
+
+def test_hint_target_prefers_kana_for_japanese():
+    item = {"lang": "ja", "answers": ["学生", "がくせい", "gakusei"]}
+    assert quiz.hint_target(item) == "がくせい"
+    assert quiz.hint_target({"lang": "en", "answers": ["student", "pupil"]}) == "student"
+    assert quiz.hint_target({"lang": "ja", "answers": ["食べて"]}) == "食べて"
+
+
+def test_hint_text_grows_and_stops_at_full_answer():
+    item = {"lang": "en", "answers": ["cat"]}
+    assert [quiz.hint_text(item, n) for n in (1, 2, 3, 9)] == ["c", "ca", "cat", "cat"]
+
+
+def test_pool_key_maps_every_pool_shape_to_a_row_vid():
+    v = {"id": "v1-001"}
+    assert quiz.pool_key(v) == "v1-001"
+    assert quiz.pool_key({"id": "v6-050", "verbBase": "v3-010"}) == "v3-010"
+    assert quiz.pool_key(("めしあがる", [{"id": "v3-001"}, {"id": "v3-002"}])) == "v3-001"
+    assert quiz.pool_key({"pattern": "X は Y です"}) is None
+
+
+def test_weak_drill_words_only_missed_unmastered(store):
+    data, _ = _lesson(1)
+    allv = [v for l in data["lessons"] for v in l["vocab"]]
+    p = Progress(store)
+    a, b, c, d = allv[0]["id"], allv[1]["id"], allv[2]["id"], allv[3]["id"]
+    p.word_answer(a, False); p.word_answer(a, False)      # missed twice
+    p.word_answer(b, False)                                # missed once
+    for _ in range(3):
+        p.word_answer(c, True)                             # mastered (green)
+    p.word_answer(c, False)                                # ...then missed: still not weak
+    p.word_answer(d, True)                                 # seen, never missed
+    weak = p.weak_drill_words(allv, limit=50)
+    assert [v["id"] for v in weak] == [a, b]
+    assert p.weak_drill_words(allv, limit=1) == [weak[0]]
+
+
+def test_retype_setting_defaults_on(store):
+    assert Progress(store).data["retypeWrong"] is True

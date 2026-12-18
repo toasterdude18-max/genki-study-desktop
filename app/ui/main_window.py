@@ -10,6 +10,8 @@ from app import paths
 from app.ui.dashboard import Dashboard
 from app.ui.settings_page import SettingsPage
 from app.ui.lesson_page import LessonPage
+from app.ui.drill_page import DrillPage
+from app.quiz import quiz_words
 
 
 def _nav_log(msg):
@@ -73,7 +75,7 @@ class MainWindow(QMainWindow):
         side.addWidget(topbar)
 
         self.stack = QStackedWidget()
-        self.dashboard = Dashboard(data, progress, self.open_lesson)
+        self.dashboard = Dashboard(data, progress, self.open_lesson, self.open_weak)
         self.settings = SettingsPage(progress, on_change=self.refresh_all)
         self.stack.addWidget(self.dashboard)   # 0
         self.stack.addWidget(self.settings)    # 1
@@ -122,10 +124,28 @@ class MainWindow(QMainWindow):
         self.stack.setCurrentWidget(page)
         self.nav.setCurrentRow(-1)
 
+    def open_weak(self):
+        """Weak-words drill across every lesson (EP-style 'focus on mistakes')."""
+        _nav_log("open_weak")
+        all_vocab = [v for l in self.data["lessons"] for v in l["vocab"]]
+
+        def make_items():
+            words = self.progress.weak_drill_words(all_vocab)
+            size = int(self.progress.data.get("sessionSize", 50))
+            direction = self.progress.data.get("vocabDirection", "both")
+            return quiz_words(words, size, direction) if words else []
+
+        self._in_lesson = True
+        page = DrillPage(self.progress, make_items, "Weak words",
+                         on_back=self._close_lesson, on_change=self.refresh_topbar)
+        self.stack.addWidget(page)
+        self.stack.setCurrentWidget(page)
+        self.nav.setCurrentRow(-1)
+
     def _close_lesson(self):
         widget = self.stack.currentWidget()
         _nav_log(f"close_lesson widget={type(widget).__name__}")
-        if not isinstance(widget, LessonPage):
+        if not isinstance(widget, (LessonPage, DrillPage)):
             return  # ignore re-entrant/stray activations
         self._in_lesson = False
         self.stack.setCurrentIndex(0)

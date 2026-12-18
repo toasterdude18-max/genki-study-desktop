@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (
 
 from app import models as M
 from app import tts
-from app.quiz import grade, is_exact
+from app.quiz import grade, is_exact, hint_text, hint_target
 
 
 def set_class(widget, cls):
@@ -22,8 +22,8 @@ def set_class(widget, cls):
 
 
 class QuizWidget(QFrame):
-    finished = Signal(dict)            # {score, total}
-    answer_given = Signal(object, bool)  # (item, ok)
+    finished = Signal(dict)                    # {score, total, mistakes}
+    answer_given = Signal(object, bool, bool)  # (item, ok, hinted)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -35,7 +35,11 @@ class QuizWidget(QFrame):
         self.i = 0
         self.score = 0
         self.answer = None
-        self.checked = False
+        self.checked = False      # this question has been marked
+        self.retyping = False     # EP-style: must type the correct answer to continue
+        self.retype = True        # whether wrong answers need retyping (setting)
+        self.hints = 0            # letters revealed on this question
+        self.mistakes = []        # items answered wrong this session (for "redo")
         self.sound = True
         self._voice_ok = tts.has_ja_voice()
         self._build()
@@ -106,6 +110,11 @@ class QuizWidget(QFrame):
         self.dont_know_btn.setToolTip("Submit a blank answer (counts as wrong)")
         self.dont_know_btn.clicked.connect(self._dont_know)
         bottom.addWidget(self.dont_know_btn)
+        self.hint_btn = QPushButton("Hint")
+        self.hint_btn.setProperty("class", "ghost")
+        self.hint_btn.setToolTip("Show the next letter (a correct answer then earns no star)")
+        self.hint_btn.clicked.connect(self._hint)
+        bottom.addWidget(self.hint_btn)
         bottom.addStretch(1)
         self.check_btn = QPushButton("Check")
         self.check_btn.setProperty("class", "primary")
@@ -131,8 +140,10 @@ class QuizWidget(QFrame):
             tts.speak(text)
 
     # ---------- lifecycle ----------
-    def start(self, items, sound=None):
+    def start(self, items, sound=None, retype=True):
         self.items = list(items)
+        self.retype = bool(retype)
+        self.mistakes = []
         self.i = 0
         self.score = 0
         self.answer = None
@@ -167,10 +178,13 @@ class QuizWidget(QFrame):
         self.pips_lbl.setText("")
         set_class(self.pips_lbl, "")
         self.checked = False
+        self.retyping = False
+        self.hints = 0
         self.answer = None
         self.check_btn.setEnabled(True)
         self.check_btn.setText("Check")
         self.dont_know_btn.setVisible(True)
+        self.hint_btn.setVisible(True)
 
         self.replay_btn.setVisible(bool(q.get("speakText")))
 
@@ -185,6 +199,9 @@ class QuizWidget(QFrame):
             self._speak(q["speakText"])
 
     def _check(self):
+        if self.retyping:
+            self._check_retype()
+            return
         if self.checked:
             self._next()
             return
@@ -205,8 +222,33 @@ class QuizWidget(QFrame):
         if not q.get("speakAnswer") and q.get("speakText"):
             self._speak(q["speakText"])  # hear the word again when the answer is English
 
+    def _hint(self):
+        if self.checked or self.i >= len(self.items):
+            return
+        q = self.items[self.i]
+        self.hints = min(self.hints + 1, len(hint_target(q)))
+        self.answer_edit.setText(hint_text(q, self.hints))
+        self.answer_edit.setFocus()
+        self.answer_edit.end(False)
+
+    def _check_retype(self):
+        """While retyping, Enter checks the correction; a match unlocks Next."""
+        q = self.items[self.i]
+        text = self.answer_edit.text()
+        if text.strip() and grade(q, text):
+            self.retyping = False
+            set_class(self.feedback_lbl, "feedbackOk")
+            self.feedback_lbl.setText(f"✓ Got it — {q['explain']}")
+            self.check_btn.setText("Finish" if self.i + 1 >= len(self.items) else "Next")
+            return
+        set_class(self.feedback_lbl, "feedbackBad")
+        self.feedback_lbl.setText(f"Type it to continue: {hint_target(q)}\n{q['explain']}")
+        self.answer_edit.selectAll()
+
     def _submit(self, q, ok, close=False):
         self.checked = True
+        if not ok and self.items[self.i] not in self.mistakes:
+            self.mistakes.append(self.items[self.i])
         if ok:
             self.score += 1
         set_class(self.feedback_lbl, "feedbackOk" if ok else "feedbackBad")
@@ -215,9 +257,18 @@ class QuizWidget(QFrame):
         else:
             self.feedback_lbl.setText("Correct!" if ok else f"Not quite — {q['explain']}")
         # keep the input enabled: the next Enter advances to the next question
-        self.answer_given.emit(q, ok)
-        self.check_btn.setText("Finish" if self.i + 1 >= len(self.items) else "Next")
+        self.answer_given.emit(q, ok, self.hints > 0)
         self.dont_know_btn.hide()
+        self.hint_btn.hide()
+        if not ok and self.retype:
+            self.retyping = True
+            self.feedback_lbl.setText(f"Not quite — {q['explain']}\nType the correct answer to "
+                                      f"continue: {hint_target(q)}")
+            self.answer_edit.clear()
+            self.answer_edit.setFocus()
+            self.check_btn.setText("Check")
+        else:
+            self.check_btn.setText("Finish" if self.i + 1 >= len(self.items) else "Next")
         if q.get("speakAnswer"):
             self._speak(q["speakAnswer"])
 
@@ -239,7 +290,8 @@ class QuizWidget(QFrame):
         total = len(self.items)
         self.hide()
         tts.stop()
-        self.finished.emit({"score": self.score, "total": total})
+        self.finished.emit({"score": self.score, "total": total,
+                            "mistakes": list(self.mistakes)})
 
     # ---------- per-word star feedback ----------
     def show_word_status(self, status):

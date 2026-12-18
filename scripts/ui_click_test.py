@@ -188,6 +188,16 @@ def main():
     if item_dk.get("vocabId"):
         assert p.word_card(item_dk["vocabId"])["yellow"] == 0, \
             "I don't know must reset yellow stars"
+    # EP-style retype: Enter alone must not advance; typing the answer unlocks Next
+    assert page.quiz.retyping, "a miss must require retyping the answer"
+    before = page.quiz.i
+    QTest.keyClick(page.quiz.answer_edit, Qt.Key_Return)
+    app_process()
+    assert page.quiz.i == before and page.quiz.retyping, "Enter skipped the retype"
+    page.quiz.answer_edit.setText(item_dk["answers"][0])
+    QTest.keyClick(page.quiz.answer_edit, Qt.Key_Return)
+    app_process()
+    assert not page.quiz.retyping, "correct retype did not unlock Next"
     enter_advances(page)
     finish_quiz(page)
     assert page.cont_btn.isVisible(), "Continue button missing after a 50-word session"

@@ -70,3 +70,38 @@ Result: ☐ pass ☐ fail — tester, date, notes
 1. Settings.
    Expected: no "Free practice" option; daily goal and sound settings are still there and remembered after a restart.
 Result: ☐ pass ☐ fail — tester, date, notes
+
+### Feature: retype when wrong (EP style)
+Who: any user
+1. Lesson 1 → Practice → Vocabulary Quiz → Start → Start. Type a wrong answer and press Enter.
+   Expected: red banner showing the right answer and "Type the correct answer to continue". Pressing Enter again doesn't move on.
+2. Type the correct answer and press Enter.
+   Expected: green "✓ Got it"; the button says Next; Enter moves on. Your score doesn't go up for the retyped answer.
+3. Settings → untick "Retype wrong answers…", then repeat step 1.
+   Expected: Enter moves straight on after a wrong answer.
+Result: ☐ pass ☐ fail — tester, date, notes
+
+### Feature: hints
+1. In any quiz, click Hint twice.
+   Expected: the first two letters of the answer (kana for Japanese answers) appear in the box.
+2. Finish the answer correctly.
+   Expected: "Correct!"; the word's stars don't change.
+Result: ☐ pass ☐ fail — tester, date, notes
+
+### Feature: pick your own words, length and direction
+1. Lesson 3 → Practice → Vocabulary Quiz → Start. Tick 3 words.
+   Expected: the button reads "Start (3 ticked)".
+2. Set Questions = 10 and Direction = English → Japanese, then click Start.
+   Expected: 10 questions, only those 3 words, always answered in Japanese.
+3. Close and reopen the app, then open any word list.
+   Expected: 10 and English → Japanese are still selected.
+Result: ☐ pass ☐ fail — tester, date, notes
+
+### Feature: redo mistakes and weak words
+1. Finish a 10-question quiz with at least 2 wrong.
+   Expected: the result card shows "Redo mistakes (N)"; clicking it quizzes only those questions.
+2. Go back to the Dashboard.
+   Expected: the "Weak words" line counts the words you missed; "Practise weak words" is enabled.
+3. Click "Practise weak words".
+   Expected: a drill of only your missed, not-yet-green words, from any lesson. "‹ Dashboard" returns home.
+Result: ☐ pass ☐ fail — tester, date, notes
