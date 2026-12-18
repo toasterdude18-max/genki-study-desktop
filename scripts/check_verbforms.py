@@ -12,11 +12,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.verb_forms import conjugate  # noqa: E402
 
-DEFAULT = r"C:\Users\tiger\genki-study-app\pagelove\data\conjugation-spec.json"
-
-
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT
+    if len(sys.argv) < 2:
+        print(__doc__)
+        sys.exit(2)
+    path = sys.argv[1]
     spec = json.load(open(path, encoding="utf-8"))
     fails = 0
     for sv in spec["verbs"]:

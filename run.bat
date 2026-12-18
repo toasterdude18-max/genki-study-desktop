@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-python app\main.py
+if exist .venv\Scripts\python.exe (.venv\Scripts\python app\main.py) else (python app\main.py)
 pause

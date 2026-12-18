@@ -1,7 +1,8 @@
 """Verb conjugation + verb-form drill builders.
 
-Mirrors assets/verbforms.js (web). Both implementations are verified against
-data/conjugation-spec.json via scripts/check_verbforms.py.
+Mirrors assets/verbforms.js in the pagelove web repo. Both implementations are
+verified against that repo's data/conjugation-spec.json via
+scripts/check_verbforms.py <path-to-spec>.
 """
 
 U_ROWS = {
