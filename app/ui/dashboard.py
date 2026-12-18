@@ -1,4 +1,4 @@
-"""Dashboard: stat cards, word-mastery lesson grid, and the weak-words panel."""
+"""Dashboard: stat cards and the word-mastery lesson grid."""
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QGridLayout,
     QScrollArea, QFrame,

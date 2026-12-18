@@ -1,6 +1,6 @@
-﻿"""Domain constants for the Genki study app."""
+"""Domain constants for the Genki study app."""
 
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 
 LESSON_COUNT = 23
 
@@ -16,7 +16,6 @@ DEFAULT_PROGRESS = {
     "lastStudied": None,
     "dailyXp": {},          # "YYYY-MM-DD" -> xp
     "dailyGoal": 50,
-    "freePractice": True,
     "soundOn": True,        # auto-speak Japanese stimuli by default
     "darkMode": False,      # dark theme toggle (top-right of the top bar)
     "words": {},            # vocabId -> {yellow, green, lastGreen, right, wrong, seen}

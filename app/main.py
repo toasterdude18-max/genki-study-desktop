@@ -6,34 +6,20 @@ import json
 import os
 import sys
 import traceback
-from datetime import datetime
 
 
-def _app_dir():
-    """Folder holding data/, assets/ etc. Works for source, onefile, and onedir."""
-    if getattr(sys, "frozen", False):
-        base = os.path.dirname(sys.executable)
-        if os.path.exists(os.path.join(base, "data")):
-            return base                       # onefile: exe sits in the app root
-        parent = os.path.dirname(base)
-        if os.path.exists(os.path.join(parent, "data")):
-            return parent                     # onedir: exe sits in dist\<name>
-    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Make "app" importable for source runs (python app\main.py) before anything else.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from app import paths  # noqa: E402  (no Qt imports: safe before the runtime check)
 
-APP_DIR = _app_dir()
+APP_DIR = paths.app_dir()
 ICON_PATH = os.path.join(APP_DIR, "assets", "genki.ico")
 
 
 def _log(msg):
     """Best-effort early log line (works before Qt/PySide6 is imported)."""
-    try:
-        path = os.path.join(APP_DIR, "data", "state", "app.log")
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(f"[{datetime.now().isoformat()}] BOOT {msg}\n")
-    except Exception:
-        pass
+    paths.log("BOOT", msg)
 
 
 # Never let inherited Qt environment variables override the bundled plugins.
@@ -46,15 +32,7 @@ def _check_runtime():
     launch shows a friendly message instead of the cryptic Qt plugin error."""
     if not getattr(sys, "frozen", False):
         return True
-    internal = os.path.join(APP_DIR, "_internal")
-    critical = [
-        os.path.join(internal, "PySide6", "Qt6Core.dll"),
-        os.path.join(internal, "PySide6", "Qt6Gui.dll"),
-        os.path.join(internal, "PySide6", "Qt6Widgets.dll"),
-        os.path.join(internal, "PySide6", "plugins", "platforms", "qwindows.dll"),
-        os.path.join(internal, "python310.dll"),
-    ]
-    missing = [p for p in critical if not os.path.exists(p)]
+    missing = paths.missing_runtime_files(APP_DIR)
     if missing:
         _log("incomplete install detected; missing: " + "; ".join(missing))
         try:
@@ -74,10 +52,8 @@ _log("starting")
 if not _check_runtime():
     sys.exit(1)
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 from PySide6.QtGui import QIcon
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QMessageBox
 
 from app import models as M
 from app.data_store import DataStore
@@ -91,8 +67,7 @@ def _log_error(exc_type, exc_value, exc_tb):
     try:
         msg = "".join(traceback.format_exception(exc_type, exc_value, exc_tb))
         print(msg, file=sys.stderr)
-        with open(os.path.join(APP_DIR, "data", "state", "app.log"), "a", encoding="utf-8") as f:
-            f.write(f"\n[{datetime.now().isoformat()}] UNHANDLED EXCEPTION\n{msg}\n")
+        paths.log("UNHANDLED EXCEPTION", "\n" + msg)
     except Exception:
         pass
 
@@ -101,8 +76,7 @@ sys.excepthook = _log_error
 
 
 def load_data():
-    path = os.path.join(APP_DIR, "data", "genki-data.json")
-    with open(path, encoding="utf-8") as f:
+    with open(paths.data_path("genki-data.json"), encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -114,7 +88,7 @@ def main():
         app.setWindowIcon(QIcon(ICON_PATH))
 
     data = load_data()
-    store = DataStore(os.path.join(APP_DIR, "data", "state", "progress.json"))
+    store = DataStore(os.path.join(paths.state_dir(), "progress.json"))
     progress = Progress(store)
     dark = bool(progress.data.get("darkMode"))
 
@@ -126,6 +100,19 @@ def main():
     set_titlebar_dark(window, dark)
     _log(f"window ready v{M.VERSION}")
     window.show()
+    if store.recovered_from:
+        _log(f"progress.json unreadable; recovered from {store.recovered_from}")
+        QMessageBox.warning(
+            window, "Progress restored",
+            "Your progress file could not be read, so Genki Study loaded your most recent "
+            "backup instead. The unreadable file was kept in data\\state as "
+            "progress.corrupt-<date>.json.")
+    elif store.corrupt_copy:
+        _log(f"progress.json unreadable and no usable backup; kept {store.corrupt_copy}")
+        QMessageBox.warning(
+            window, "Progress could not be read",
+            "Your progress file could not be read and no backup was usable, so Genki Study "
+            f"started fresh. The unreadable file was kept at:\n{store.corrupt_copy}")
     sys.exit(app.exec())
 
 

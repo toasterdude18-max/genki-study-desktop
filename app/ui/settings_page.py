@@ -1,5 +1,4 @@
-"""Settings: daily goal, free practice, export/import/reset."""
-import os
+"""Settings: daily goal, sound, export/import/reset."""
 
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QSpinBox, QCheckBox,
@@ -11,9 +10,10 @@ from app import tts
 
 
 class SettingsPage(QWidget):
-    def __init__(self, progress, parent=None):
+    def __init__(self, progress, on_change=None, parent=None):
         super().__init__(parent)
         self.progress = progress
+        self.on_change = on_change      # refreshes dashboard + top bar after import/reset
 
         page = QVBoxLayout(self)
         page.setContentsMargins(28, 24, 28, 24)
@@ -53,20 +53,17 @@ class SettingsPage(QWidget):
         goal_row.addWidget(self.goal_spin)
         fl.addLayout(goal_row)
 
-        self.free_check = QCheckBox("Free practice (unlock every lesson)")
-        self.free_check.setChecked(self.progress.data["freePractice"])
-        self.free_check.toggled.connect(lambda v: self.progress.set(freePractice=v))
-        fl.addWidget(self.free_check)
-
         self.sound_check = QCheckBox("Read Japanese aloud (Japanese Windows voice)")
-        if tts.has_ja_voice():
+        self._voice_ok = tts.has_ja_voice()
+        if self._voice_ok:
             self.sound_check.setChecked(self.progress.data["soundOn"])
             self.sound_check.toggled.connect(lambda v: self.progress.set(soundOn=v))
         else:
             self.sound_check.setChecked(False)
             self.sound_check.setEnabled(False)
-            no_voice = QLabel("No Japanese voice found — install Microsoft Haruka "
-                              "to enable audio.")
+            no_voice = QLabel("No Japanese voice found. To enable audio: Windows Settings → "
+                              "Time & language → Speech → Add voices → Japanese, then restart "
+                              "Genki Study.")
             no_voice.setWordWrap(True)
             no_voice.setProperty("class", "muted")
             fl.addWidget(no_voice)
@@ -118,6 +115,18 @@ class SettingsPage(QWidget):
             f.write(self.progress.store.export_json())
         QMessageBox.information(self, "Exported", f"Saved to {path}")
 
+    def _sync_controls(self):
+        """Show the current progress values without re-saving them."""
+        for widget, setter, value in (
+                (self.goal_spin, self.goal_spin.setValue, self.progress.data.get("dailyGoal", 50)),
+                (self.sound_check, self.sound_check.setChecked,
+                 self._voice_ok and bool(self.progress.data.get("soundOn", True)))):
+            widget.blockSignals(True)
+            setter(value)
+            widget.blockSignals(False)
+        if self.on_change:
+            self.on_change()
+
     def _import(self):
         path, _ = QFileDialog.getOpenFileName(
             self, "Import progress", "", "JSON (*.json)")
@@ -126,16 +135,12 @@ class SettingsPage(QWidget):
         try:
             with open(path, encoding="utf-8") as f:
                 data = self.progress.store.import_json(f.read())
-        except (OSError, ValueError):
-            QMessageBox.warning(self, "Import failed", "That file is not a valid progress backup.")
+        except (OSError, ValueError, UnicodeDecodeError) as e:
+            QMessageBox.warning(self, "Import failed",
+                                f"That file is not a valid Genki Study progress backup.\n\n{e}")
             return
-        self.progress.data = data
-        self.goal_spin.blockSignals(True)
-        self.goal_spin.setValue(data.get("dailyGoal", 50))
-        self.goal_spin.blockSignals(False)
-        self.free_check.blockSignals(True)
-        self.free_check.setChecked(data.get("freePractice", True))
-        self.free_check.blockSignals(False)
+        self.progress.replace(data)
+        self._sync_controls()
         QMessageBox.information(self, "Imported", "Progress restored.")
 
     def _reset(self):
@@ -143,15 +148,6 @@ class SettingsPage(QWidget):
             self, "Reset", "Delete ALL progress? Export a backup first if unsure.",
             QMessageBox.Yes | QMessageBox.No)
         if answer == QMessageBox.Yes:
-            try:
-                os.remove(self.progress.store.path)
-            except OSError:
-                pass
-            self.progress.data = dict(M.DEFAULT_PROGRESS)
-            self.goal_spin.blockSignals(True)
-            self.goal_spin.setValue(self.progress.data["dailyGoal"])
-            self.goal_spin.blockSignals(False)
-            self.free_check.blockSignals(True)
-            self.free_check.setChecked(self.progress.data["freePractice"])
-            self.free_check.blockSignals(False)
+            self.progress.reset()     # the previous file is kept in backups/
+            self._sync_controls()
             QMessageBox.information(self, "Reset", "Progress cleared.")

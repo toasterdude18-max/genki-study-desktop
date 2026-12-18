@@ -6,6 +6,7 @@ Word stars are owned by the words themselves, not the activities:
   - a wrong answer resets all yellows; greens are permanent
   - weak words are those with no green star
 """
+import copy
 from datetime import datetime, timedelta
 
 from app import models as M
@@ -29,9 +30,22 @@ class Progress:
     def save(self):
         self.store.save(self.data)
 
+    def reset(self):
+        """Wipe all progress back to a fresh deep copy of the defaults."""
+        self.data = copy.deepcopy(M.DEFAULT_PROGRESS)
+        self.save()
+
+    def replace(self, data):
+        """Adopt an already-validated progress dict (e.g. from import)."""
+        self.data = data
+        self._migrate()
+        self._refresh_streak()
+        self.save()
+
     # ---------- migration from earlier versions ----------
     def _migrate(self):
         self.data.setdefault("words", {})
+        self.data.pop("freePractice", None)   # removed in 1.3.1 (every lesson is always open)
         legacy_srs = self.data.pop("srs", {})
         if legacy_srs and not self.data["words"]:
             # old Leitner boxes seed a starting green so progress is not lost

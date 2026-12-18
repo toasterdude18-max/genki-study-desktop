@@ -1,7 +1,4 @@
 """Main window: top bar, nav rail + stacked pages (Dashboard, Settings), lesson routing."""
-import os
-from datetime import datetime
-
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QHBoxLayout, QVBoxLayout, QListWidget, QListWidgetItem,
@@ -9,6 +6,7 @@ from PySide6.QtWidgets import (
 )
 
 from app import models as M
+from app import paths
 from app.ui.dashboard import Dashboard
 from app.ui.settings_page import SettingsPage
 from app.ui.lesson_page import LessonPage
@@ -16,12 +14,7 @@ from app.ui.lesson_page import LessonPage
 
 def _nav_log(msg):
     """Append a navigation trace line to data\\state\\app.log (best-effort)."""
-    try:
-        app_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        with open(os.path.join(app_dir, "data", "state", "app.log"), "a", encoding="utf-8") as f:
-            f.write(f"[{datetime.now().isoformat()}] NAV {msg}\n")
-    except Exception:
-        pass
+    paths.log("NAV", msg)
 
 
 class MainWindow(QMainWindow):
@@ -81,7 +74,7 @@ class MainWindow(QMainWindow):
 
         self.stack = QStackedWidget()
         self.dashboard = Dashboard(data, progress, self.open_lesson)
-        self.settings = SettingsPage(progress)
+        self.settings = SettingsPage(progress, on_change=self.refresh_all)
         self.stack.addWidget(self.dashboard)   # 0
         self.stack.addWidget(self.settings)    # 1
         side.addWidget(self.stack, 1)
@@ -96,6 +89,10 @@ class MainWindow(QMainWindow):
         self.xp_pill.setText(f"{p.data['xp']} XP")
         self.streak_pill.setText(f"🔥 {p.data['streak']}")
         self.stars_pill.setText(f"🟢 {p.mastered_words(self._all_ids)} / {len(self._all_ids)} words")
+
+    def refresh_all(self):
+        self.dashboard.refresh()
+        self.refresh_topbar()
 
     def toggle_dark(self):
         from app.ui.theme import apply_theme, set_titlebar_dark
