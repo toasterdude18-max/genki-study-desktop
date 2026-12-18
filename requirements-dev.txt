@@ -1,0 +1,4 @@
+# Build and test tools (not shipped in the app)
+pyinstaller>=6.11
+pytest>=8
+pip-tools>=7
