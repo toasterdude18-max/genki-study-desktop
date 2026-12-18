@@ -107,10 +107,14 @@ def main():
         "a miss resets yellows but never greens"
 
     # ---- TTS: main-thread engine survives speak/stop/speak cycles ----
+    had_voice = tts.has_ja_voice()
     tts.speak('あ')
     tts.stop()
     tts.speak('い')
-    assert tts.has_ja_voice() is True, "TTS engine did not survive the stop cycle"
+    if had_voice:
+        assert tts.has_ja_voice() is True, "TTS engine did not survive the stop cycle"
+    else:
+        print("SKIP TTS survival check: no Japanese SAPI voice installed on this PC")
 
     # ---- session re-presentation: a word comes back within the next 10 ----
     pool = data["lessons"][18]["vocab"]
@@ -241,15 +245,18 @@ def main():
         app_process()
         assert isinstance(w.stack.currentWidget(), LessonPage), "hub drill navigated home"
         assert page.quiz.isVisible()
-        # mute toggle
-        QTest.mouseClick(page.quiz.mute_btn, Qt.LeftButton)
-        app_process()
-        assert page.quiz.sound is True, "mute toggle did not flip sound on"
-        QTest.mouseClick(page.quiz.mute_btn, Qt.LeftButton)
-        app_process()
-        assert page.quiz.sound is False, "mute toggle did not flip sound off"
-        QTest.mouseClick(page.quiz.mute_btn, Qt.LeftButton)
-        app_process()
+        # mute toggle (disabled by design when no Japanese voice is installed)
+        if had_voice:
+            QTest.mouseClick(page.quiz.mute_btn, Qt.LeftButton)
+            app_process()
+            assert page.quiz.sound is True, "mute toggle did not flip sound on"
+            QTest.mouseClick(page.quiz.mute_btn, Qt.LeftButton)
+            app_process()
+            assert page.quiz.sound is False, "mute toggle did not flip sound off"
+            QTest.mouseClick(page.quiz.mute_btn, Qt.LeftButton)
+            app_process()
+        else:
+            assert not page.quiz.mute_btn.isEnabled(), "mute must be disabled without a voice"
         answer_item(page)
         enter_advances(page)
         finish_quiz(page)
